@@ -192,6 +192,7 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 .qrbox{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .qr{background:#fff;border:3px solid var(--tinta);padding:6px;display:inline-grid;place-items:center;flex:none;width:clamp(120px,13vw,180px);box-shadow:var(--sh2)}
 .qr img,.qr canvas{display:block;width:100%!important;height:auto!important}
+.qrs .qr{width:clamp(104px,10.5vw,160px)}
 .qrcap{font-size:14px;line-height:1.2;font-weight:600;max-width:160px}
 .qrcap b{display:block;font-family:var(--pixel);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1}
 .scan{align-self:center;font-family:var(--letreiro);font-size:clamp(14px,1.4vw,20px);background:var(--roxo);color:var(--tinta);border:3px solid var(--tinta);padding:6px 10px;rotate:6deg;box-shadow:var(--sh2);line-height:1.1;text-align:center}
@@ -367,7 +368,7 @@ const TERMS=[
 const qrTile=(u,t,d)=>`<div class="qrbox"><div class="qr" data-qr="${u}"></div><div class="qrcap"><b>${t}</b>${d}</div></div>`;
 const qrHTML=PLAN_B
  ?qrTile("https://modelviewer.dev/","Astronaut","Scan, then tap the AR button.")
- :qrTile(AR_PAGE+"?m=astronaut","Astronaut","Neil Armstrong's suit, in your room. El traje, en tu sala.");
+ :qrTile(AR_PAGE+"?m=astronaut","Astronaut","Neil Armstrong's suit, in your room. El traje, en tu sala.")+qrTile("https://lacma.org/ochoa","Vendedores","¡Vendedores, Presente! on the LACMA page. Opens with Snapchat.");
 $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
 <section class="slide" id="slot-${t.k}" data-steps="2">
  <div class="confetti"></div>
