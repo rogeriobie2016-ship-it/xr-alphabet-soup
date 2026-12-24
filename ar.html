@@ -57,6 +57,7 @@ const o=id==="astronaut"?"horse":"astronaut";
 const other=document.getElementById("other");
 other.href="ar.html?m="+o;
 other.textContent=o==="horse"?"Try the running horse":"Try the astronaut";
+if(o==="horse")other.style.display="none";
 mv.setAttribute("alt",cfg.alt);
 mv.setAttribute("src",cfg.src);
 let fitted=false;
