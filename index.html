@@ -219,6 +219,15 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 .qcard .boom{top:-54px;right:-30px;width:130px;height:130px;font-size:22px}
 .qcard .boom.bad{--bc:var(--verm);color:#fff}
 
+/* where to start */
+.recs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:26px;width:100%;max-width:1180px}
+.recs li{background:var(--papel);color:var(--tinta);padding:8px 16px 10px;border-left:8px solid var(--limao);box-shadow:var(--sh2)}
+.recs li:nth-child(odd){rotate:-.5deg}.recs li:nth-child(even){rotate:.5deg}
+.recs b{display:block;font-weight:800;font-size:clamp(18px,2vw,30px);letter-spacing:-.02em;line-height:1.1}
+.recs span{font-family:var(--jornal);font-size:clamp(15px,1.4vw,21px);line-height:1.2}
+.recs a{color:inherit;text-decoration-color:var(--verm);text-decoration-thickness:3px}
+@media (max-width:900px){.recs{grid-template-columns:1fr}}
+
 /* 8 close */
 .hero{position:absolute;right:5vw;bottom:64px;height:min(64vh,46vw);rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25));pointer-events:none}
 
@@ -308,6 +317,20 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
  <div class="quiz" id="quizgrid"></div>
 </section>
 
+<!-- WHERE TO START -->
+<section class="slide" id="start">
+ <div class="tag f">Where to start · para empezar</div>
+ <h2 class="f">Watch these <mark>first.</mark></h2>
+ <ul class="recs">
+  <li class="f"><b><a href="https://www.youtube.com/watch?v=9yRCym6c6Q4" target="_blank" rel="noopener">Carne y Arena ▶</a></b><span>Alejandro G. Iñárritu · VR installation · crossing the border</span></li>
+  <li class="f"><b><a href="https://www.youtube.com/watch?v=vt_c2ypgGWI" target="_blank" rel="noopener">On the Morning You Wake ▶</a></b><span>VR documentary · Hawaiʻi and the 2018 false missile alert</span></li>
+  <li class="f"><b>We Who Remain · Reeducated</b><span>Sam Wolson · 360 documentaries · Sudan and Xinjiang</span></li>
+  <li class="f"><b>The Female Planet</b><span>Mary Matheson · 360 series on YouTube VR</span></li>
+  <li class="f"><b>The Daily 360</b><span>The New York Times · short 360 news videos</span></li>
+  <li class="f"><b><a href="https://lacma.org/ochoa" target="_blank" rel="noopener">¡Vendedores, Presente! ▶</a></b><span>Rubén Ochoa · AR monument · L.A. street vendors</span></li>
+ </ul>
+</section>
+
 <!-- 8 CLOSE -->
 <section class="slide" id="close" data-steps="1">
  <img class="hero f" src="img/hero.png" alt="" onerror="this.remove()">
@@ -359,7 +382,7 @@ const sfx={
  bad:()=>tone(160,.35,"sawtooth",.12,0,90),
  ding:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.4,"sine",.14,i*.08))};
 const MORE={VR:"You put on the headset and that world becomes everything you see.",AR:"You point your phone and digital things show up on top of real life.",MR:"The headset maps your walls, your floor and your table.",XR:"VR, AR and MR all fit under it."};
-const YT={VR:[["9yRCym6c6Q4","Carne y Arena (2017)"],["vt_c2ypgGWI","On the Morning You Wake (2022)"]],MR:[["gIVMNBZuXb4","Mixed reality on a headset"]]};
+const YT={VR:[["9yRCym6c6Q4","Carne y Arena (2017)"],["vt_c2ypgGWI","On the Morning You Wake (2022)"]]};
 
 /* ---------- build slot machine slides ---------- */
 const TERMS=[
