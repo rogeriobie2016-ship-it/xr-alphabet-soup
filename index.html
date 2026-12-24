@@ -193,6 +193,7 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 .qr{background:#fff;border:3px solid var(--tinta);padding:6px;display:inline-grid;place-items:center;flex:none;width:clamp(120px,13vw,180px);box-shadow:var(--sh2)}
 .qr img,.qr canvas{display:block;width:100%!important;height:auto!important}
 .qrs .qr{width:clamp(104px,10.5vw,160px)}
+.qrlink{display:inline-block;margin-top:5px;font-family:var(--pixel);font-size:20px;line-height:1.1;text-transform:uppercase;background:var(--limao);color:var(--tinta);border:2px solid var(--tinta);padding:0 8px;text-decoration:none}
 .vids{display:flex;gap:12px;margin-top:14px;clear:both}
 .vids figure{flex:1;min-width:0;background:#fff;border:3px solid var(--tinta);padding:5px 5px 2px;box-shadow:var(--sh2)}
 .vids figure:only-child{max-width:78%}
@@ -394,7 +395,7 @@ const TERMS=[
  {k:"XR",name:"Extended Reality",l:"X",ico:"☂️",def:'The <mark>umbrella</mark> for all of them.',es:"",ex:"<b>Futuro XR: 360° Video Lab</b> (Latino Film Institute), films shown at LALIFF 2026.",jack:true,
   ph:["img/poster.jpg","Poster of the immersive film Reality Looks Back","Reality Looks Back · 360°","tall"]}
 ];
-const qrTile=(u,t,d)=>`<div class="qrbox"><div class="qr" data-qr="${u}"></div><div class="qrcap"><b>${t}</b>${d}</div></div>`;
+const qrTile=(u,t,d)=>`<div class="qrbox"><div class="qr" data-qr="${u}"></div><div class="qrcap"><b>${t}</b>${d}<a class="qrlink" href="${u}" target="_blank" rel="noopener">Open link ↗</a></div></div>`;
 const qrHTML=PLAN_B
  ?qrTile("https://modelviewer.dev/","Astronaut","Scan, then tap the AR button.")
  :qrTile(AR_PAGE+"?m=astronaut","Astronaut","Neil Armstrong's suit, in your room. El traje, en tu sala.")+qrTile("https://lacma.org/ochoa","Vendedores","¡Vendedores, Presente! on the LACMA page. Opens with Snapchat.");
