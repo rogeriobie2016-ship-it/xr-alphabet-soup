@@ -83,8 +83,12 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 .bio{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:26px;align-items:flex-start}
 .bio li{background:var(--papel);color:var(--tinta);font-weight:600;font-size:clamp(18px,1.9vw,28px);line-height:1.2;padding:6px 14px;box-shadow:var(--sh2);border-left:8px solid var(--limao)}
 .bio li:nth-child(odd){rotate:-.6deg}.bio li:nth-child(even){rotate:.6deg}
-.mepic{display:grid;place-items:center}
-.mepic img{max-width:100%;max-height:68vh;object-fit:contain;rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
+.mepic{position:relative;display:grid;place-items:center}
+.join{position:absolute;left:-2vw;bottom:-7vh;display:flex;gap:12px;align-items:center;background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);padding:10px 14px 10px 10px;box-shadow:var(--sh);rotate:-3deg;z-index:3}
+.join .qr{box-shadow:none;width:clamp(130px,14vw,200px)}
+.join .qrcap{max-width:150px;font-size:15px}
+@media (max-width:900px){.join{display:none}}
+.mepic img{max-width:100%;max-height:60vh;object-fit:contain;rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
 
 /* 1 poll */
 .pp{position:absolute;right:6vw;top:74px;width:min(22vw,34vh);rotate:4deg}
@@ -237,7 +241,9 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
     <li class="f">Now building immersive games and experiences for schools, museums and science projects</li>
    </ul>
   </div>
-  <div class="mepic f"><img id="mephoto" src="img/hero.png" alt="Rogério Bié"></div>
+  <div class="mepic f"><img id="mephoto" src="img/hero.png" alt="Rogério Bié">
+   <div class="join"><div class="qr" data-qr="https://rogeriobie2016-ship-it.github.io/xr-alphabet-soup/"></div><div class="qrcap"><b>Follow along</b>Scan and play on your phone. Sigue en tu celular.</div></div>
+  </div>
  </div>
 </section>
 
