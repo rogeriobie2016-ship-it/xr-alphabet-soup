@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AR demo · The XR Alphabet Soup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Yellowtail&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{--ink:#121211;--papel:#f5f4ec;--mute:#a7a69c;--lima:#B7DE43;--fita:#FFE843;--urucum:#ff5a36;--noite:#4f7dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--papel)}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+header{padding:18px 20px 6px}
+.brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.brand em{font-family:Yellowtail,cursive;font-style:normal;letter-spacing:0;text-transform:none;font-size:22px;color:var(--lima);margin-right:6px}
+h1{font-size:clamp(34px,9vw,64px);line-height:.95;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;margin-top:8px}
+h1 mark{background:linear-gradient(transparent 12%,var(--lima) 12%,var(--lima) 88%,transparent 88%);color:var(--ink);padding:0 .12em;font-style:italic}
+#sub{font-family:Yellowtail,cursive;color:var(--fita);font-size:26px;margin-top:4px}
+model-viewer{flex:1;width:100%;min-height:320px;background:radial-gradient(circle at 50% 42%,#45453f 0%,#1c1c1a 62%,#121211 100%);--poster-color:transparent;--progress-bar-color:#B7DE43}
+#arbtn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:inherit;font-size:19px;font-weight:800;color:var(--ink);background:var(--lima);border:0;border-radius:999px;padding:16px 28px;display:flex;flex-direction:column;align-items:center;line-height:1.15;box-shadow:0 12px 40px rgba(183,222,67,.4);white-space:nowrap}
+#arbtn small{font-family:Yellowtail,cursive;font-weight:400;font-size:17px}
+footer{padding:12px 20px 22px;display:flex;flex-direction:column;gap:10px}
+#hint{font-size:15px;line-height:1.4;color:#dcdbd2}
+#hint b{color:var(--fita)}
+#other{align-self:flex-start;font-size:14px;font-weight:600;text-decoration:none;color:var(--papel);border:1px solid #45453f;border-radius:999px;padding:9px 15px}
+#other:after{content:" ↗";color:var(--lima)}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><em>XR</em> alphabet soup · AR demo</div>
+ <h1 id="title"></h1>
+ <p id="sub"></p>
+</header>
+<model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" camera-controls autoplay touch-action="pan-y" shadow-intensity="1" alt="3D model">
+ <button slot="ar-button" id="arbtn">View in your space<small>Ver en tu espacio</small></button>
+</model-viewer>
+<footer>
+ <p id="hint">Loading the model...</p>
+ <a id="other" href="#"></a>
+</footer>
+<script>
+const MODELS={
+ astronaut:{src:"https://modelviewer.dev/shared-assets/models/NeilArmstrong.glb",title:"The <mark>astronaut</mark>",sub:"Neil Armstrong's spacesuit",alt:"3D model of Neil Armstrong's spacesuit"},
+ horse:{src:"https://modelviewer.dev/shared-assets/models/Horse.glb",title:"The <mark>horse</mark>",sub:"Un caballo en tu sala",alt:"3D model of a running horse",fit:1.8}
+};
+const key=new URLSearchParams(location.search).get("m");
+const id=MODELS[key]?key:"astronaut";
+const cfg=MODELS[id];
+const mv=document.getElementById("mv");
+const hint=document.getElementById("hint");
+document.getElementById("title").innerHTML=cfg.title;
+document.getElementById("sub").textContent=cfg.sub;
+const o=id==="astronaut"?"horse":"astronaut";
+const other=document.getElementById("other");
+other.href="ar.html?m="+o;
+other.textContent=o==="horse"?"Try the running horse":"Try the astronaut";
+mv.setAttribute("alt",cfg.alt);
+mv.setAttribute("src",cfg.src);
+let fitted=false;
+mv.addEventListener("load",()=>{
+ if(cfg.fit&&!fitted){
+  fitted=true;
+  try{
+   const d=mv.getDimensions();
+   const big=Math.max(d.x,d.y,d.z);
+   if(big>0){const s=cfg.fit/big;mv.setAttribute("scale",s+" "+s+" "+s);if(mv.updateFraming)mv.updateFraming()}
+  }catch(e){}
+ }
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ const say=()=>{
+  if(mv.canActivateAR){
+   hint.innerHTML="Tap <b>View in your space</b>, point at the floor and move your phone slowly."+(id==="horse"&&ios?" On iPhone the horse runs on screen and stands still in AR.":"");
+  }else{
+   hint.innerHTML="Drag to spin it. For AR, open this page on a <b>phone</b>.";
+  }
+ };
+ say();setTimeout(say,1500);
+});
+mv.addEventListener("error",()=>{hint.innerHTML="The model did not load. Check your connection and reload."});
+</script>
+</body>
+</html>
