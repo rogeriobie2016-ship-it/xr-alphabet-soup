@@ -90,6 +90,17 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 @media (max-width:900px){.join{display:none}}
 .mepic img{max-width:100%;max-height:60vh;object-fit:contain;rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
 
+/* title card */
+#title{background:#0b0b0b;align-items:center;justify-content:center;text-align:center}
+.pres{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,2.2vw,34px);color:#fff}
+.pres i{display:block;font-family:var(--jornal);font-weight:400;text-transform:none;letter-spacing:0;font-size:1.1em;margin-top:.2em}
+.tt{font-family:var(--letreiro);font-weight:400;letter-spacing:0;line-height:1.02;font-size:clamp(38px,8.4vw,132px);color:var(--amarelo);text-shadow:.05em .05em 0 var(--verm);margin-top:.35em}
+/* curtain over the soup */
+#soup .cur{position:absolute;top:0;bottom:0;width:50.5%;z-index:8;pointer-events:none;background:repeating-linear-gradient(90deg,#7d0f08 0 30px,#b3180d 30px 60px);box-shadow:0 0 40px rgba(0,0,0,.6);transition:transform 1.4s cubic-bezier(.7,0,.3,1) .35s}
+#soup .cur.l{left:0}#soup .cur.r{right:0}
+#soup.on .cur.l{transform:translateX(-102%)}
+#soup.on .cur.r{transform:translateX(102%)}
+
 /* 1 poll */
 .pp{position:absolute;right:6vw;top:74px;width:min(22vw,34vh);rotate:4deg}
 .poll{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;width:100%;max-width:1180px}
@@ -249,6 +260,12 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
  </div>
 </section>
 
+<!-- TITLE CARD -->
+<section class="slide" id="title">
+ <div class="pres f">Latino Film Institute <i>presents</i></div>
+ <h1 class="tt f late1">The VR, AR<br>and More<br>Alphabet Soup</h1>
+</section>
+
 <!-- 1 POLL -->
 <section class="slide" id="poll">
  <figure class="photo pp f"><img src="img/library.jpg" alt="People trying VR headsets at a public library"><figcaption>XR at the LA Public Library</figcaption></figure>
@@ -273,6 +290,7 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
  </div>
  <p class="note soupnote f late1" data-s="1">Four terms, one bowl. <em>Vamos uno por uno.</em></p>
  <em class="boom" id="soupboom">¡LISTO!</em>
+ <div class="cur l"></div><div class="cur r"></div>
 </section>
 
 <!-- 3 to 6 SLOT MACHINE (built by script) -->
