@@ -79,6 +79,13 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 @keyframes wig{0%,100%{rotate:-5deg}50%{rotate:6deg}}
 @keyframes tilt{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg) scale(1.05)}}
 
+/* 0 me */
+.bio{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:26px;align-items:flex-start}
+.bio li{background:var(--papel);color:var(--tinta);font-weight:600;font-size:clamp(18px,1.9vw,28px);line-height:1.2;padding:6px 14px;box-shadow:var(--sh2);border-left:8px solid var(--limao)}
+.bio li:nth-child(odd){rotate:-.6deg}.bio li:nth-child(even){rotate:.6deg}
+.mepic{display:grid;place-items:center}
+.mepic img{max-width:100%;max-height:68vh;object-fit:contain;rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
+
 /* 1 poll */
 .pp{position:absolute;right:6vw;top:74px;width:min(22vw,34vh);rotate:4deg}
 .poll{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;width:100%;max-width:1180px}
@@ -215,6 +222,24 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 <div id="clock" class="chip"></div>
 
 <main id="deck">
+
+<!-- 0 ME -->
+<section class="slide" id="me">
+ <div class="split">
+  <div>
+   <div class="tag f">Hola · your guide today</div>
+   <h1 class="f" style="font-size:clamp(50px,7.6vw,124px)">Rogério <mark>Bié</mark></h1>
+   <div class="es f">Periodista brasileño.</div>
+   <ul class="bio">
+    <li class="f">Brazilian journalist</li>
+    <li class="f">Documentaries</li>
+    <li class="f">Master's in immersive media</li>
+    <li class="f">Now building immersive games and experiences for schools, museums and science projects</li>
+   </ul>
+  </div>
+  <div class="mepic f"><img id="mephoto" src="img/hero.png" alt="Rogério Bié"></div>
+ </div>
+</section>
 
 <!-- 1 POLL -->
 <section class="slide" id="poll">
