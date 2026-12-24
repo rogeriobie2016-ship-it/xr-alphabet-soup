@@ -193,6 +193,7 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 .qr{background:#fff;border:3px solid var(--tinta);padding:6px;display:inline-grid;place-items:center;flex:none;width:clamp(120px,13vw,180px);box-shadow:var(--sh2)}
 .qr img,.qr canvas{display:block;width:100%!important;height:auto!important}
 .qrs .qr{width:clamp(104px,10.5vw,160px)}
+.yt{display:inline-block;margin-top:14px;text-decoration:none;background:var(--verm);color:#fff;font-size:clamp(15px,1.5vw,21px);padding:8px 18px}
 .qrcap{font-size:14px;line-height:1.2;font-weight:600;max-width:160px}
 .qrcap b{display:block;font-family:var(--pixel);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1}
 .scan{align-self:center;font-family:var(--letreiro);font-size:clamp(14px,1.4vw,20px);background:var(--roxo);color:var(--tinta);border:3px solid var(--tinta);padding:6px 10px;rotate:6deg;box-shadow:var(--sh2);line-height:1.1;text-align:center}
@@ -354,6 +355,7 @@ const sfx={
  bad:()=>tone(160,.35,"sawtooth",.12,0,90),
  ding:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.4,"sine",.14,i*.08))};
 const MORE={VR:"You put on the headset and that world becomes everything you see.",AR:"You point your phone and digital things show up on top of real life.",MR:"The headset maps your walls, your floor and your table.",XR:"VR, AR and MR all fit under it."};
+const YT={VR:["https://www.youtube.com/watch?v=9yRCym6c6Q4","Carne y Arena trailer"],MR:["https://www.youtube.com/watch?v=gIVMNBZuXb4","See mixed reality"]};
 
 /* ---------- build slot machine slides ---------- */
 const TERMS=[
@@ -392,6 +394,7 @@ $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
      <p class="more">${MORE[t.k]}</p>
      ${t.ph?`<figure class="photo ${t.ph[3]}"><img src="${t.ph[0]}" alt="${t.ph[1]}"><figcaption>${t.ph[2]}</figcaption></figure>`:""}
      <div class="ex"><b>Example</b><p>${t.ex}</p></div>
+     ${YT[t.k]?`<a class="btn yt" href="${YT[t.k][0]}" target="_blank" rel="noopener">▶ ${YT[t.k][1]}</a>`:""}
      ${t.qr?`<div class="qrs">${qrHTML}<div class="scan">Phones out!<br>Scan me</div></div>`:""}
     </div>
    </div>
