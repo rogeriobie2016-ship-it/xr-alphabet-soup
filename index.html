@@ -119,7 +119,9 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 .pot i{position:absolute;bottom:-40px;width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.45);animation:rise linear infinite}
 @keyframes rise{to{transform:translateY(-115vh) scale(1.6);opacity:0}}
 .souphud{position:absolute;left:6.5vw;top:84px;right:6.5vw;pointer-events:none;z-index:3}
-.souphud h2{text-shadow:4px 4px 0 rgba(90,15,5,.4)}
+.souphud h2{text-shadow:4px 4px 0 rgba(90,15,5,.4);font-size:clamp(32px,4.6vw,72px)}
+.souphud .es{font-size:clamp(18px,2.2vw,34px);margin-top:12px}
+.pot span{font-size:clamp(56px,min(11vw,16vh),170px)!important}
 .stir{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .stir .btn{pointer-events:auto}
 .meter{width:min(34vw,300px);height:18px;background:rgba(28,26,23,.35);border:3px solid var(--tinta)}
@@ -265,9 +267,9 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
  <div class="pot" id="pot"></div>
  <div class="souphud">
   <div class="tag f">The XR alphabet soup · sopa de letras</div>
-  <h2 class="f">Stir the <mark>soup.</mark></h2>
-  <div class="es f">Revuelve la sopa. ¿Qué letras salen?</div>
-  <div class="stir f"><button class="btn ix" id="shake">Stir for me</button><div class="meter"><b id="meter"></b></div><span class="chip">drag your finger or mouse</span></div>
+  <h2 class="f">VR, AR and more: an <mark>alphabet soup.</mark></h2>
+  <div class="es f">Let's stir it and make sense of the letters. Vamos a ordenarla.</div>
+  <div class="stir f"><button class="btn ix" id="shake">Stir for me</button><div class="meter"><b id="meter"></b></div><span class="chip">stir the soup: drag your finger or mouse</span></div>
  </div>
  <p class="note soupnote f late1" data-s="1">Four terms, one bowl. <em>Vamos uno por uno.</em></p>
  <em class="boom" id="soupboom">¡LISTO!</em>
@@ -309,6 +311,7 @@ const PLAN_B = false;
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const hooks={};
+$("#soup").after($("#poll")); /* order: me, soup, poll, slots, quiz, close */
 const HOST=/[?&]host\b/.test(location.search);
 
 /* ---------- sounds (Web Audio, no files). M mutes ---------- */
@@ -399,7 +402,7 @@ TERMS.forEach((t,i)=>{const sec=$("#slot-"+t.k),btn=sec.querySelector(".spin"),m
 /* ---------- soup ---------- */
 const soupEl=$("#soup"),pot=$("#pot"),sboom=$("#soupboom"),meter=$("#meter");
 const L=[["V",0,-1],["R",0,1],["A",1,-1],["R",1,1],["M",2,-1],["R",2,1],["X",3,-1],["R",3,1]];
-const PC=[[.33,.52],[.67,.52],[.33,.78],[.67,.78]];
+const PC=[[.33,.56],[.67,.56],[.33,.78],[.67,.78]];
 pot.innerHTML=L.map(l=>`<span>${l[0]}</span>`).join("")+[...Array(9)].map((_,i)=>`<i style="left:${5+i*11}%;animation-duration:${5+i%4*1.7}s;animation-delay:${-i*1.3}s"></i>`).join("");
 const P=[...pot.querySelectorAll("span")].map((el,i)=>({el,i,x:0,y:0,vx:0,vy:0,r:Math.random()*60-30}));
 let SW=innerWidth,SH=innerHeight,formed=false,swirl=0,stirred=0,lastSl=0,lp=null,sT=[];
