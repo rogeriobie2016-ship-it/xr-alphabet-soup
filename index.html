@@ -259,6 +259,9 @@ body:after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opac
 .art .pl{aspect-ratio:16/9}
 .photo img[src*="ytimg"]{aspect-ratio:16/9}
 .photo.pp img{aspect-ratio:3/4}
+.photo.splat{background-color:#16161a}
+.photo.splat figcaption{color:#fff}
+.photo.splat img{-webkit-mask-image:radial-gradient(circle,#000 36%,transparent 70%);mask-image:radial-gradient(circle,#000 36%,transparent 70%);-webkit-mask-size:12px 12px;mask-size:12px 12px;filter:saturate(1.6) contrast(1.1)}
 .recs{max-width:min(1180px,96vh)!important}
 .recs b{font-size:clamp(13px,1.25vw,21px)!important}
 .recs img{height:auto!important;aspect-ratio:16/9;object-fit:cover}
@@ -268,6 +271,10 @@ body:after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opac
 .vid figcaption b{display:block;font-weight:800;font-size:clamp(16px,1.6vw,24px);letter-spacing:-.02em}
 .vid figcaption span{display:block;font-family:var(--jornal);font-size:clamp(15px,1.35vw,20px);line-height:1.2}
 .dr .vid{width:60%}
+.dr .vid.splatv{width:86%}
+.pl.sp3{background:#16161a radial-gradient(circle,rgba(212,255,58,.5) 1.2px,transparent 2px) 0 0/16px 16px}
+.pl.sp3 span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10%;color:#fff;font-size:clamp(34px,5vw,72px);line-height:1}
+.pl.sp3 span b{font-family:var(--pixel);font-weight:400;font-size:clamp(20px,2vw,30px);text-transform:uppercase;margin-top:8px}
 
 /* AR: photo + QR on one card */
 .art{position:relative;width:46%;background:#fff;color:var(--tinta);padding:9px 9px 10px;box-shadow:var(--sh);margin:0}
@@ -448,7 +455,7 @@ body:after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opac
 <!-- WHERE TO START -->
 <section class="slide" id="start">
  <div class="tag f">Where to start · para empezar</div>
- <h2 class="f">Watch these <mark>first.</mark></h2>
+ <h2 class="f">Works to <mark>start with.</mark></h2>
  <ul class="recs">
   <li class="f"><a href="https://www.youtube.com/watch?v=9yRCym6c6Q4" target="_blank" rel="noopener"><em>VR</em><img src="https://i.ytimg.com/vi/9yRCym6c6Q4/maxresdefault.jpg" alt="A frame from the Carne y Arena trailer"><b>Carne y Arena ▶</b><span>Alejandro G. Iñárritu · migrants crossing the border</span></a></li>
   <li class="f"><a href="https://www.youtube.com/watch?v=vt_c2ypgGWI" target="_blank" rel="noopener"><em>VR</em><img src="https://i.ytimg.com/vi/vt_c2ypgGWI/maxresdefault.jpg" alt="A frame from the On the Morning You Wake trailer"><b>On the Morning You Wake ▶</b><span>Hawaiʻi, 2018 · 38 minutes of a false missile alert</span></a></li>
@@ -511,7 +518,7 @@ const sfx={
  good:()=>{tone(660,.12,"triangle",.18);tone(990,.2,"triangle",.18,.12)},
  bad:()=>tone(160,.35,"sawtooth",.12,0,90),
  ding:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.4,"sine",.14,i*.08))};
-const MORE={VR:"You put on the headset and that world becomes everything you see.",AR:"You point your phone and digital things show up on top of real life.",MR:"The headset maps your walls, your floor and your table.",XR:"VR, AR and MR all fit under it."};
+const MORE={VR:"You put on the headset and that world becomes everything you see.",AR:"You point your phone and digital things show up on top of real life.",MR:"The headset maps your walls, your floor and your table.",XR:"VR, AR and MR all fit under it.","360":"You choose where to look, but you stay where the camera stood.",GS:"Many photos of a real place turn into millions of soft dots of color. Together they rebuild it in 3D."};
 const ASTRO="https://modelviewer.dev/shared-assets/models/NeilArmstrong.webp";
 const th=id=>`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const CYA="9yRCym6c6Q4",OTM="vt_c2ypgGWI",FE="poqB_9glL2k",VEN="ayIXMlcENJI";
@@ -532,6 +539,8 @@ const SIDE={
  VR:PH("img/headsets.jpg","Three people wearing VR headsets","Inside the headset","",.25)+PH(th(CYA),"A frame from the Carne y Arena trailer","Carne y Arena","",.32)+PH(th(OTM),"A frame from the On the Morning You Wake trailer","On the Morning You Wake","",.39)+PH("img/booth.jpg","People watching a VR film at a festival booth","A VR film booth","",.46),
  AR:arTiles+`<div class="scan f" data-s="2" style="--d:.5s">Phones out!<br>Scan me</div>`,
  MR:PH("img/library2.jpg","A person wearing a headset in a library","Headset on, room still there","tall",.25)+V(FE,"First Encounters","A game: aliens break through your real walls.",.35),
+ "360":PH("img/poster.jpg","Poster of the 360 film Reality Looks Back","Reality Looks Back, a 360 film","tall",.25)+PH("img/booth.jpg","People in headsets watching a 360 film","Watching in 360","",.35),
+ GS:`<figure class="vid splatv f" data-s="2" style="--d:.25s"><button class="pl sp3 ix" data-src="https://superspl.at/s?id=a54d382b" aria-label="Open the 3D bee from Filogenia Viva"><span>🐝<b>Tap to open in 3D</b></span><i></i></button><figcaption><b>The bee from Filogenia Viva</b><span>A real Gaussian splat. Drag to look around. <a class="qrlink" href="https://superspl.at/s?id=a54d382b" target="_blank" rel="noopener">Open link ↗</a></span></figcaption></figure>`,
  XR:UMB};
 const WORLD=`<div class="world"><i class="sun"></i><i class="dune"></i><i class="dune b"></i>
  <div class="tag">Headset on · casco puesto</div>
@@ -544,6 +553,8 @@ const TERMS=[
  {k:"VR",name:"Virtual Reality",l:"V",ico:"🥽",def:'<mark>Replaces</mark> your world.',es:"Reemplaza tu mundo.",ex:""},
  {k:"AR",name:"Augmented Reality",l:"A",ico:"📱",def:'<mark>Adds</mark> to your world.',es:"Suma a tu mundo.",ex:"<b>¡Vendedores, Presente!</b> (Rubén Ochoa, LACMA × Snapchat, 2021): an AR monument to L.A. street vendors."},
  {k:"MR",name:"Mixed Reality",l:"M",ico:"🪅",def:'Digital things <mark>react</mark> to your room.',es:"Lo digital reacciona a tu cuarto.",ex:"<b>Imagine:</b> you hit a virtual piñata and the pieces bounce off your real floor."},
+ {k:"360",name:"360° video",lbl:"360° video = a format",reels:["3","6","0"],def:'The camera sees <mark>all around.</mark>',es:"Tú eliges dónde mirar.",ex:"<b>New Realities</b> (Lenovo, series director Mary Matheson): ten young women, ten countries. One is Bia Franco, from Brazil."},
+ {k:"GS",name:"Gaussian splatting",lbl:"GS = Gaussian splatting",reels:["G","S","✨"],def:'Photos become a <mark>3D place.</mark>',es:"Fotos que se vuelven un lugar.",ex:"<b>Imagine:</b> you film your abuela's kitchen with a phone, then walk around it in a headset."},
  {k:"XR",name:"Extended Reality",l:"X",ico:"☂️",def:'The <mark>umbrella</mark> for all of them.',es:"Un paraguas para todo.",ex:"<b>Futuro XR: 360° Video Lab</b> (Latino Film Institute), films shown at LALIFF 2026.",jack:true}
 ];
 $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
@@ -553,7 +564,7 @@ $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
   <div class="f"><div class="machine big${t.jack?" jack":""}">
    <div class="marquee"><b>Pull the lever</b></div>
    <div class="window"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
-   <div class="tray"><span>Spin ${i+1} of 4</span></div>
+   <div class="tray"><span>Spin ${i+1} of ${TERMS.length}</span></div>
    <button class="lever ix" aria-label="Pull the lever"><i class="stick"></i><i class="ball"></i></button>
    <em class="boom">${t.jack?"JACK<br>POT!":"DING!"}</em>
   </div></div>
@@ -561,7 +572,7 @@ $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
  </div>
  <div class="desk">
   <div class="dl">
-   <div class="card f" data-s="2"><span class="lbl">${t.k} = ${t.name}</span><h2 class="d">${t.def}</h2><p class="more">${MORE[t.k]}</p></div>
+   <div class="card f" data-s="2"><span class="lbl">${t.lbl||t.k+" = "+t.name}</span><h2 class="d">${t.def}</h2><p class="more">${MORE[t.k]}</p></div>
    <div class="row"><div class="sticky f" data-s="2" style="--d:.1s">${t.es}</div>${t.k==="VR"?`<button class="hs ix f" data-s="2" style="--d:.55s"><span>🥽</span>Put on the headset</button>`:""}</div>
    ${t.ex?`<div class="idx f${t.mini?" pic":""}" data-s="2" style="--d:.18s">${t.mini?`<img class="mini" src="${t.mini}" alt="">`:""}<div><b class="k">Example</b><p>${t.ex}</p></div></div>`:""}
   </div>
@@ -572,10 +583,10 @@ $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
 
 const resetVids=r=>r.querySelectorAll(".vid iframe,.art iframe").forEach(x=>x.remove());
 document.addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b)return;const f=b.parentElement;if(f.querySelector("iframe"))return;
- const fr=document.createElement("iframe");fr.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";fr.title=b.getAttribute("aria-label");fr.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";fr.allowFullscreen=true;f.appendChild(fr)});
+ const fr=document.createElement("iframe");fr.src=b.dataset.src||"https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";fr.title=b.getAttribute("aria-label");fr.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";fr.allowFullscreen=true;f.appendChild(fr)});
 
 const POOLS=[["V","A","M","X"],["R","I","E","O","R"],["🥽","📱","🪅","☂️","🎬","🎮"]];
-function buildReels(sec,t){const target=[t.l,"R",t.ico];
+function buildReels(sec,t){const target=t.reels||[t.l,"R",t.ico];
  sec.querySelectorAll(".strip").forEach((st,i)=>{const items=["?"];for(let n=0;n<16+i*6;n++)items.push(POOLS[i][Math.random()*POOLS[i].length|0]);items.push(target[i]);
   st.innerHTML=items.map(x=>`<span>${x}</span>`).join("");st.dataset.n=items.length})}
 function setReels(sec,end,anim){sec.querySelectorAll(".strip").forEach((st,i)=>{const n=+st.dataset.n;void st.offsetHeight;
@@ -588,12 +599,12 @@ TERMS.forEach((t,i)=>{const sec=$("#slot-"+t.k),btn=sec.querySelector(".spin"),m
  buildReels(sec,t);btn.onclick=lever.onclick=()=>next();
  sec.querySelectorAll(".hs").forEach(b=>b.onclick=()=>next());
  sec.querySelectorAll(".hsoff").forEach(b=>b.onclick=()=>prev());
- const win=quiet=>{mach.classList.add("won");mq.textContent=t.jack?"Jackpot!":t.k+"!";tray.textContent=t.name;if(!quiet){t.jack?sfx.jackpot():sfx.win()}
+ const win=quiet=>{mach.classList.add("won");mq.textContent=t.jack?"Jackpot!":(t.k==="360"?"360°!":t.k+"!");tray.textContent=t.name;if(!quiet){t.jack?sfx.jackpot():sfx.win()}
   if(t.jack&&!sec.classList.contains("open")){sec.classList.add("party");if(!quiet)coins(sec)}};
  hooks[sec.id]=(st,was)=>{resetVids(sec);sec.scrollTop=0;
   sec.classList.toggle("open",st>=2);sec.classList.toggle("vrin",st>=3);
   btn.textContent=st===0?"Spin":"What is it? →";
-  if(st===0){clearTimeout(tm);setReels(sec,false,false);mach.classList.remove("won","pull");sec.classList.remove("party");mq.textContent="Pull the lever";tray.textContent="Spin "+(i+1)+" of 4";return}
+  if(st===0){clearTimeout(tm);setReels(sec,false,false);mach.classList.remove("won","pull");sec.classList.remove("party");mq.textContent="Pull the lever";tray.textContent="Spin "+(i+1)+" of "+TERMS.length;return}
   if(st===1&&was===0){setReels(sec,true,true);mach.classList.remove("pull");void mach.offsetWidth;mach.classList.add("pull");mq.textContent="· · ·";sfx.click();for(let k=0;k<22;k++)sfx.tick(.06+k*.1);[1.3,1.8,2.3].forEach(w=>sfx.thunk(w));tm=setTimeout(()=>win(false),2350)}
   else{clearTimeout(tm);setReels(sec,true,false);win(true)}
   if(st>=2){sec.classList.remove("party");sec.querySelector(".confetti").innerHTML=""}
