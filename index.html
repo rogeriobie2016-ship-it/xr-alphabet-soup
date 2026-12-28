@@ -70,7 +70,6 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .photo.tall img{aspect-ratio:3/4}
 .photo figcaption{font-family:var(--pixel);font-size:18px;line-height:1.1;color:var(--tinta);padding-top:5px;text-align:center}
-.photo:before{content:"";position:absolute;top:-15px;left:50%;width:108px;height:30px;margin-left:-54px;background:rgba(212,255,58,.82);rotate:-4deg;z-index:2}
 
 /* estrela adesivo */
 .boom{position:absolute;z-index:4;display:grid;place-items:center;width:120px;height:120px;font-family:var(--letreiro);font-style:normal;font-size:22px;color:var(--tinta);filter:drop-shadow(4px 4px 0 rgba(28,26,23,.35));transform:scale(0) rotate(12deg);transition:transform .4s var(--pop);pointer-events:none;text-align:center;line-height:.95}
@@ -91,7 +90,7 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 .mecol{position:relative;width:100%;height:min(66vh,46vw)}
 .mecol .photo{position:absolute;margin:0}
 .mecol .p1{left:0;top:0;width:33%;rotate:-5deg}
-.mecol .p2{right:0;top:0;width:43%;rotate:4deg}
+.mecol .p2{right:2%;top:0;width:29%;rotate:4deg}
 .mecol .p3{right:-2%;bottom:3%;width:36%;rotate:-3deg;z-index:4}
 .mecol .cut{position:absolute;left:22%;bottom:0;height:72%;rotate:2deg;z-index:3;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
 .tbg{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:6px;overflow:hidden;background:#0b0b0b}
@@ -239,7 +238,11 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
 .dr>:nth-child(odd){rotate:-3deg}
 .dr>:nth-child(even){rotate:2.5deg}
 .photo img.fit,.art img.fit{object-fit:contain;background:#e6ebf7}
-.photo:before,.art:before,.vid:before{content:"";position:absolute;top:-15px;left:50%;width:108px;height:30px;margin-left:-54px;background:rgba(212,255,58,.82);rotate:-4deg;z-index:2}
+.photo:before,.vid:before{content:"";position:absolute;top:-24px;left:20px;width:28px;height:62px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 64'%3E%3Cpath d='M8 22V48a9 9 0 0 0 18 0V12a7 7 0 0 0-14 0V42a3 3 0 0 0 6 0V20' fill='none' stroke='%237d848f' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;rotate:7deg;z-index:2;filter:drop-shadow(1px 2px 0 rgba(28,26,23,.28))}
+.vid:before{left:auto;right:24px;rotate:-9deg}
+.art:before{content:"";position:absolute;top:-11px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#ff9388 0 16%,#d62718 18% 100%);box-shadow:2px 3px 0 rgba(28,26,23,.3);z-index:2}
+body:after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card,.idx,.sticky,.photo,.vid,.art,.qbox{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-blend-mode:soft-light}
 .hs{display:flex;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:clamp(19px,2vw,28px);text-transform:uppercase;letter-spacing:-.01em;color:var(--tinta);background:var(--limao);border:3px solid var(--tinta);border-radius:999px;padding:6px 26px 6px 14px;cursor:pointer;box-shadow:6px 6px 0 rgba(28,26,23,.45);animation:nudge 1.8s ease-in-out infinite}
 .hs span{font-size:1.9em;line-height:1}
 .hs:active{box-shadow:1px 1px 0 rgba(28,26,23,.45)}
@@ -253,8 +256,14 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
 .pl i:before{content:"";border-left:20px solid var(--tinta);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
 .pl:hover i{scale:1.15}
 .vid iframe{position:absolute;left:8px;top:8px;width:calc(100% - 16px);aspect-ratio:16/9;border:0;background:#000}
-.art .pl{aspect-ratio:4/3}
-.art iframe{position:absolute;left:9px;top:9px;width:calc(100% - 18px);aspect-ratio:4/3;border:0;background:#000}
+.art .pl{aspect-ratio:16/9}
+.photo img[src*="ytimg"]{aspect-ratio:16/9}
+.photo.pp img{aspect-ratio:3/4}
+.recs{max-width:min(1180px,96vh)!important}
+.recs b{font-size:clamp(13px,1.25vw,21px)!important}
+.recs img{height:auto!important;aspect-ratio:16/9;object-fit:cover}
+.pp{width:min(15vw,25vh)!important}
+.art iframe{position:absolute;left:9px;top:9px;width:calc(100% - 18px);aspect-ratio:16/9;border:0;background:#000}
 .vid figcaption{padding-top:6px;text-align:center;line-height:1.15}
 .vid figcaption b{display:block;font-weight:800;font-size:clamp(16px,1.6vw,24px);letter-spacing:-.02em}
 .vid figcaption span{display:block;font-family:var(--jornal);font-size:clamp(15px,1.35vw,20px);line-height:1.2}
@@ -384,7 +393,7 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
   </div>
   <div class="mepic f"><div class="mecol">
     <figure class="photo tall p1"><img src="img/me-camera.jpg" alt="Rogério with a camera around his neck"><figcaption>In the field</figcaption></figure>
-    <figure class="photo p2"><img src="img/me-blazer.jpg" alt="Rogério Bié"><figcaption>Hola</figcaption></figure>
+    <figure class="photo tall p2"><img src="img/me-blazer.jpg" alt="Rogério Bié"><figcaption>Hola</figcaption></figure>
     <figure class="photo p3"><img src="img/booth.jpg" alt="People watching a VR film at a festival booth"><figcaption>Showing a 360 film</figcaption></figure>
     <img id="mephoto" class="cut" src="img/hero.png" alt="Rogério Bié">
    </div>
@@ -407,9 +416,9 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
  <h2 class="f" style="max-width:min(100%,62vw)">How do you feel about <mark>VR?</mark></h2>
  <div class="es f">¿Qué onda con la realidad virtual?</div>
  <div class="poll f">
-  <button class="opt ix"><span class="emo e1" data-gif="gifs/1.gif">🤩</span><b>Take me there</b><em class="boom">WOW!</em></button>
-  <button class="opt ix"><span class="emo e2" data-gif="gifs/2.gif">🤨</span><b>Is it a video game?</b><em class="boom" style="--bc:var(--roxo)">HMM?</em></button>
-  <button class="opt ix"><span class="emo e3" data-gif="gifs/3.gif">🤢</span><b>My stomach says no</b><em class="boom" style="--bc:var(--amarelo)">UGH!</em></button>
+  <button class="opt ix"><span class="emo e1">🤩</span><b>Take me there</b><em class="boom">WOW!</em></button>
+  <button class="opt ix"><span class="emo e2">🤨</span><b>Is it a video game?</b><em class="boom" style="--bc:var(--roxo)">HMM?</em></button>
+  <button class="opt ix"><span class="emo e3">🤢</span><b>My stomach says no</b><em class="boom" style="--bc:var(--amarelo)">UGH!</em></button>
  </div>
 </section>
 
@@ -457,6 +466,7 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
  <div class="tag f">That's the soup · gracias</div>
  <h1 class="f">Now you're<br>the <mark>director.</mark></h1>
  <div class="es f" data-s="1" style="font-size:clamp(26px,3.6vw,56px);margin-top:34px">¿Dónde quieres que mire tu público?</div>
+ <div class="f" data-s="1" aria-hidden="true" style="font-size:clamp(90px,20vh,220px);line-height:1;margin-top:14px">👀</div>
 </section>
 
 </main>
@@ -638,7 +648,7 @@ const QUIZ=[
  {q:"One phone filter gives you dog ears. Another puts an astronaut in your room. What is it?",o:["VR","AR","360 video"],a:1,w:"AR. It adds a layer on top of your real world.",ph:[ASTRO,"Neil Armstrong's spacesuit as a 3D model","A guest in your living room","",1]},
  {q:"Aliens break through your real wall and hide behind your real couch. What is it?",o:["360 video","MR","A haunted house"],a:1,w:"MR. Digital things react to your room.",ph:[th(FE),"A mixed reality game with aliens in a living room","Check behind the couch",""]},
  {q:"In a 360 video, where is the edge of the frame?",o:["Top left","There is no frame. The viewer chooses where to look","Behind the couch"],a:1,w:"The camera sees everything. El público decide dónde mirar.",ph:["img/poster.jpg","Poster of the 360 film Reality Looks Back","A 360 film","tall"]},
- {q:"XR is called an umbrella because...",o:["It keeps you dry in the rain","It covers VR, AR and MR","Every time someone says these words in L.A., it rains"],a:1,w:"XR = Extended Reality. Un paraguas de palabras, no de lluvia.",ph:["img/library.jpg","People trying XR headsets at a public library","Zero raindrops stopped",""]}
+ {q:"XR is called an umbrella because...",o:["It keeps you dry in the rain","It covers VR, AR and MR","Every time someone says these words in L.A., it rains"],a:1,w:"XR = Extended Reality. Un paraguas de palabras, no de lluvia.",ph:["img/library.jpg","People trying XR headsets at a public library","Zero raindrops stopped","tall"]}
 ];
 $("#quizgrid").innerHTML=QUIZ.map((x,i)=>`<div class="qcard f" data-only="${i}"><figure class="photo ${x.ph[3]}"><img${x.ph[4]?' class="fit"':""} src="${x.ph[0]}" alt="${x.ph[1]}"><figcaption>${x.ph[2]}</figcaption></figure><div class="qbox"><span class="lbl">Question ${i+1} of ${QUIZ.length}</span><div class="qq">${x.q}</div><div class="qo">${x.o.map((o,j)=>`<button class="op ix"><i>${"ABC"[j]}</i>${o}</button>`).join("")}</div><div class="why"></div><button class="btn ix nx">${i<QUIZ.length-1?"Next question →":"What to watch →"}</button><em class="boom"></em></div></div>`).join("");
 $$(".qcard").forEach((c,i)=>{const ops=[...c.querySelectorAll(".op")],bm=c.querySelector(".boom");c.querySelector(".nx").onclick=()=>next();
