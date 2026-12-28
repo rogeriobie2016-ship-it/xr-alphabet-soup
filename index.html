@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The XR Alphabet Soup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter+Tight:wght@500;600;800&family=Newsreader:ital,wght@0,500;1,400;1,500&family=UnifrakturMaguntia&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter+Tight:wght@500;600;800&family=Newsreader:ital,wght@0,500;1,400;1,500&family=VT323&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 /* Rogério Bié design system: azul com grid, limão, papel, colagem */
@@ -22,7 +22,7 @@ body{height:100%;overflow:hidden;color:#fff;font-family:var(--disp);font-weight:
 #bar i{flex:1;height:8px;background:rgba(255,255,255,.3);border-radius:0;overflow:hidden;position:relative;cursor:pointer}
 #bar i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .4s}
 #bar i.done b{transform:scaleX(1)}#bar i.on b{background:var(--limao)}
-.brand{position:fixed;top:28px;left:22px;z-index:20;font-family:UnifrakturMaguntia,var(--jornal);font-size:28px;line-height:1.2;color:#fff}
+.brand{position:fixed;top:28px;left:22px;z-index:20;font-family:var(--pixel);font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;color:#fff}
 .chip{font-family:var(--pixel);font-size:20px;letter-spacing:.04em;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);padding:0 10px;line-height:1.3;box-shadow:var(--sh2)}
 #clock{position:fixed;top:32px;right:20px;z-index:20;font-variant-numeric:tabular-nums}
 #clock:empty{display:none}
@@ -49,7 +49,7 @@ h1{font-size:clamp(54px,9vw,150px)}
 h2{font-size:clamp(38px,5.6vw,88px)}
 mark{display:inline-block;background:var(--limao);color:var(--tinta);padding:0 .14em;rotate:-1.5deg;margin:0 .04em}
 mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{background:var(--amarelo)}
-.es{display:inline-block;font-family:var(--jornal);font-style:italic;font-weight:500;font-size:clamp(22px,2.6vw,40px);line-height:1.15;background:var(--papel);color:var(--tinta);padding:.12em .6em .16em;rotate:-1deg;box-shadow:var(--sh2);margin-top:18px}
+.es{display:inline-block;font-family:var(--pixel);font-weight:400;font-size:clamp(26px,3vw,46px);letter-spacing:.02em;line-height:1.05;background:var(--papel);color:var(--tinta);padding:.08em .5em .1em;rotate:-1deg;box-shadow:var(--sh2);margin-top:18px}
 .note{font-family:var(--jornal);font-size:clamp(20px,2.1vw,32px);line-height:1.25}
 .note em{background:var(--limao);color:var(--tinta);padding:0 .25em}
 .mt{margin-top:26px}.mt2{margin-top:36px}
@@ -84,11 +84,19 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 .bio li{background:var(--papel);color:var(--tinta);font-weight:600;font-size:clamp(18px,1.9vw,28px);line-height:1.2;padding:6px 14px;box-shadow:var(--sh2);border-left:8px solid var(--limao)}
 .bio li:nth-child(odd){rotate:-.6deg}.bio li:nth-child(even){rotate:.6deg}
 .mepic{position:relative;display:grid;place-items:center}
-.join{position:absolute;left:-2vw;bottom:-7vh;display:flex;gap:12px;align-items:center;background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);padding:10px 14px 10px 10px;box-shadow:var(--sh);rotate:-3deg;z-index:3}
+.join{position:absolute;left:-2vw;bottom:-7vh;display:flex;gap:12px;align-items:center;background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);padding:10px 14px 10px 10px;box-shadow:var(--sh);rotate:-3deg;z-index:5}
 .join .qr{box-shadow:none;width:clamp(130px,14vw,200px)}
 .join .qrcap{max-width:150px;font-size:15px}
 @media (max-width:900px){.join{display:none}}
-.mepic img{max-width:100%;max-height:60vh;object-fit:contain;rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
+.mecol{position:relative;width:100%;height:min(66vh,46vw)}
+.mecol .photo{position:absolute;margin:0}
+.mecol .p1{left:0;top:0;width:33%;rotate:-5deg}
+.mecol .p2{right:0;top:0;width:43%;rotate:4deg}
+.mecol .p3{right:-2%;bottom:3%;width:36%;rotate:-3deg;z-index:4}
+.mecol .cut{position:absolute;left:22%;bottom:0;height:72%;rotate:2deg;z-index:3;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25))}
+.tbg{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:6px;overflow:hidden;background:#0b0b0b}
+.tbg img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;filter:grayscale(.3) brightness(.5) contrast(1.1)}
+#title:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(11,11,11,.78) 0 36%,rgba(11,11,11,.2) 82%)}
 
 /* title card */
 #title{background:#0b0b0b;align-items:center;justify-content:center;text-align:center}
@@ -131,7 +139,7 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 @keyframes rise{to{transform:translateY(-115vh) scale(1.6);opacity:0}}
 .souphud{position:absolute;left:6.5vw;top:84px;right:6.5vw;pointer-events:none;z-index:3}
 .souphud h2{text-shadow:4px 4px 0 rgba(90,15,5,.4);font-size:clamp(32px,4.6vw,72px)}
-.souphud .es{font-size:clamp(18px,2.2vw,34px);margin-top:12px}
+.souphud .es{font-size:clamp(22px,2.5vw,38px);margin-top:12px}
 .pot span{font-size:clamp(56px,min(11vw,16vh),170px)!important}
 .stir{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .stir .btn{pointer-events:auto}
@@ -181,7 +189,7 @@ mark.r{background:var(--verm);color:#fff}mark.p{background:var(--roxo)}mark.a{ba
 .defp .body{display:flow-root}
 .defp .photo{float:right;width:36%;margin:10px -36px 6px 18px;rotate:5deg;z-index:3}
 .defp .photo.tall{width:27%}
-h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;line-height:.98}
+h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;line-height:.98}
 .more{font-size:clamp(18px,1.9vw,28px);font-weight:600;line-height:1.22;margin-top:14px;letter-spacing:-.01em}
 .defp .es{background:var(--limao);box-shadow:none;font-size:clamp(20px,2.1vw,32px);margin-top:12px}
 .ex{margin-top:18px;border-left:5px solid var(--verm);padding-left:14px;clear:none}
@@ -203,10 +211,96 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 .qrcap b{display:block;font-family:var(--pixel);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1}
 .scan{align-self:center;font-family:var(--letreiro);font-size:clamp(14px,1.4vw,20px);background:var(--roxo);color:var(--tinta);border:3px solid var(--tinta);padding:6px 10px;rotate:6deg;box-shadow:var(--sh2);line-height:1.1;text-align:center}
 
-/* 7 quiz */
-.quiz{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:28px;width:100%;max-width:1220px}
-.qcard:nth-child(1){rotate:-1.2deg}.qcard:nth-child(2){rotate:1.2deg}
-.qq{font-weight:800;font-size:clamp(22px,2.5vw,38px);letter-spacing:-.03em;line-height:1.02;margin:0 0 14px;min-height:2.1em}
+/* slot: solo stage first, then the desk page */
+.slot:not(.open),.slot.vrin{overflow:hidden}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s,transform .5s var(--pop)}
+.slot.open .stage{opacity:0;transform:scale(.55);pointer-events:none}
+.machine.big{--rh:clamp(120px,min(17vw,27vh),260px);padding:calc(var(--rh)*.11);gap:calc(var(--rh)*.08);margin-left:84px}
+.big .marquee b{font-size:calc(var(--rh)*.2)}
+.big .tray{font-size:calc(var(--rh)*.19)}
+.desk{display:grid;grid-template-columns:1.02fr 1fr;gap:3vh 4vw;align-items:center;width:100%;opacity:0;pointer-events:none;transition:opacity .35s .1s}
+.slot.open .desk{opacity:1;pointer-events:auto}
+.slot.vrin .desk{opacity:0;pointer-events:none}
+.desk .f.in{transition-delay:var(--d,0s)}
+.dl{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.dr{position:relative;display:flex;flex-wrap:wrap;gap:30px 24px;justify-content:center;align-items:center;min-width:0}
+.card{position:relative;width:100%;background:var(--papel) repeating-linear-gradient(transparent 0 34px,rgba(42,59,216,.13) 34px 36px);color:var(--tinta);padding:18px 24px 24px 56px;box-shadow:var(--sh);rotate:-1deg}
+.card:before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:rgba(214,39,24,.55)}
+.lbl{display:inline-block;font-family:var(--pixel);font-size:clamp(20px,1.9vw,28px);letter-spacing:.05em;text-transform:uppercase;background:var(--tinta);color:var(--limao);padding:0 10px;margin-bottom:10px;line-height:1.25}
+.row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.sticky{font-family:var(--pixel);font-size:clamp(24px,2.5vw,38px);line-height:1;background:var(--amarelo);color:var(--tinta);padding:14px 16px 20px;rotate:2.5deg;box-shadow:var(--sh2);max-width:15ch}
+.idx{background:#fff;color:var(--tinta);border-top:10px solid var(--verm);padding:8px 16px 12px;box-shadow:var(--sh2);rotate:.8deg;font-family:var(--jornal);font-size:clamp(17px,1.6vw,23px);line-height:1.3}
+.idx.pic{display:flex;gap:14px;align-items:center}
+.idx .mini{width:64px;aspect-ratio:3/4;object-fit:cover;flex:none}
+.idx b.k{display:block;font-family:var(--pixel);font-weight:400;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--verm);line-height:1.1}
+.idx p b{font-weight:500;font-style:italic}
+.dr .photo{width:44%;margin:0}
+.dr .photo.tall{width:32%}
+.dr>:nth-child(odd){rotate:-3deg}
+.dr>:nth-child(even){rotate:2.5deg}
+.photo img.fit,.art img.fit{object-fit:contain;background:#e6ebf7}
+.photo:before,.art:before,.vid:before{content:"";position:absolute;top:-15px;left:50%;width:108px;height:30px;margin-left:-54px;background:rgba(212,255,58,.82);rotate:-4deg;z-index:2}
+.hs{display:flex;align-items:center;gap:12px;font:inherit;font-weight:800;font-size:clamp(19px,2vw,28px);text-transform:uppercase;letter-spacing:-.01em;color:var(--tinta);background:var(--limao);border:3px solid var(--tinta);border-radius:999px;padding:6px 26px 6px 14px;cursor:pointer;box-shadow:6px 6px 0 rgba(28,26,23,.45);animation:nudge 1.8s ease-in-out infinite}
+.hs span{font-size:1.9em;line-height:1}
+.hs:active{box-shadow:1px 1px 0 rgba(28,26,23,.45)}
+@keyframes nudge{50%{translate:0 -6px}}
+
+/* video polaroid: thumbnail first, plays in place on click */
+.vid{position:relative;background:#fff;color:var(--tinta);padding:8px 8px 6px;box-shadow:var(--sh);margin:0}
+.pl{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.pl img{display:block;width:100%;height:100%;object-fit:cover}
+.pl i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--limao);border:3px solid var(--tinta);display:grid;place-items:center;box-shadow:var(--sh2);transition:scale .15s}
+.pl i:before{content:"";border-left:20px solid var(--tinta);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.pl:hover i{scale:1.15}
+.vid iframe{position:absolute;left:8px;top:8px;width:calc(100% - 16px);aspect-ratio:16/9;border:0;background:#000}
+.art .pl{aspect-ratio:4/3}
+.art iframe{position:absolute;left:9px;top:9px;width:calc(100% - 18px);aspect-ratio:4/3;border:0;background:#000}
+.vid figcaption{padding-top:6px;text-align:center;line-height:1.15}
+.vid figcaption b{display:block;font-weight:800;font-size:clamp(16px,1.6vw,24px);letter-spacing:-.02em}
+.vid figcaption span{display:block;font-family:var(--jornal);font-size:clamp(15px,1.35vw,20px);line-height:1.2}
+.dr .vid{width:60%}
+
+/* AR: photo + QR on one card */
+.art{position:relative;width:46%;background:#fff;color:var(--tinta);padding:9px 9px 10px;box-shadow:var(--sh);margin:0}
+.art>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.art .q{display:flex;gap:10px;align-items:flex-start;margin-top:9px}
+.art .qr{width:clamp(84px,8.4vw,132px);box-shadow:none;padding:4px}
+.art .qrcap{max-width:none;font-size:13px}
+.art .qrcap b{font-size:22px}
+.dr .scan{position:absolute;right:-10px;top:-58px;rotate:6deg;z-index:4}
+
+/* XR: the umbrella */
+.dr .umb{width:100%;rotate:none}
+.umb{position:relative}
+.umb svg{display:block;width:100%;height:auto;filter:drop-shadow(6px 6px 0 rgba(28,26,23,.3))}
+.umb .stick{position:absolute;left:50%;top:30%;bottom:-20px;width:8px;margin-left:-4px;background:var(--tinta);border-radius:4px}
+.umb .under{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 4%;margin-top:6px}
+.umb .photo{width:auto;margin:0;padding:6px 6px 4px}
+.umb .photo:before{display:none}
+.umb .photo:nth-child(1){rotate:-4deg}.umb .photo:nth-child(2){rotate:1deg;translate:0 10px}.umb .photo:nth-child(3){rotate:4deg}
+.umb figcaption b{display:block;font-family:var(--letreiro);font-weight:400;font-size:clamp(18px,2vw,30px);line-height:1.1}
+
+/* VR: headset on, the world replaces the desk */
+.world{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:84px 6.5vw;overflow-y:auto;overflow-x:hidden;pointer-events:none;clip-path:circle(0% at 50% 50%);transition:clip-path 1s cubic-bezier(.7,0,.3,1);
+ background:linear-gradient(#070b24 0%,#1c1648 36%,#7b2f63 60%,#e0785a 74%,#f6c873 84%,#f6c873 100%)}
+.slot.vrin .world{clip-path:circle(150% at 50% 50%);pointer-events:auto}
+.world:before{content:"";position:absolute;inset:0 0 42% 0;opacity:.75;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#fff .8px,transparent 1.4px);background-size:150px 115px,95px 160px;background-position:20px 30px,60px 95px}
+.world .sun{position:absolute;left:50%;bottom:25%;width:18vmin;height:18vmin;margin-left:-9vmin;border-radius:50%;background:#ffeab0;box-shadow:0 0 90px 34px rgba(255,220,140,.5)}
+.world .dune{position:absolute;left:0;right:0;bottom:0;height:34%;background:#4a2238;clip-path:polygon(0 40%,18% 22%,34% 38%,52% 12%,70% 34%,86% 20%,100% 36%,100% 100%,0 100%)}
+.world .dune.b{height:23%;background:#1d1220;clip-path:polygon(0 30%,22% 46%,44% 18%,63% 40%,82% 14%,100% 34%,100% 100%,0 100%)}
+.world>*:not(i){position:relative;z-index:2}
+.world h2{font-size:clamp(34px,4.8vw,76px);text-shadow:4px 4px 0 rgba(7,11,36,.5)}
+.wv{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:940px;margin-top:24px}
+.wv .vid:nth-child(1){rotate:-1.5deg}.wv .vid:nth-child(2){rotate:1.5deg}
+
+/* quiz: one question at a time, each with a photo */
+.quiz{display:grid;width:100%;max-width:1180px;margin-top:14px}
+.qcard{grid-area:1/1;position:relative;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:38px;align-items:center}
+.qcard:not(.in){visibility:hidden;pointer-events:none}
+.qcard .photo{margin:0;rotate:-3deg;justify-self:center;width:min(100%,50vh)}
+.qcard .photo.tall{width:min(100%,36vh)}
+.qbox{position:relative;background:var(--papel);color:var(--tinta);padding:16px 22px 20px;box-shadow:var(--sh);rotate:.6deg}
+.qq{font-weight:800;font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em;line-height:1.04;margin:0 0 14px}
 .qo{display:flex;flex-direction:column;gap:10px}
 .op{display:flex;align-items:center;gap:12px;font:inherit;font-size:clamp(17px,1.7vw,24px);font-weight:600;color:var(--tinta);background:#fff;border:3px solid var(--tinta);border-radius:6px;padding:9px 14px;cursor:pointer;text-align:left;box-shadow:var(--sh2);transition:transform .08s,box-shadow .08s,background .2s}
 .op:hover{background:var(--amarelo)}
@@ -217,23 +311,37 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 .qcard.rev .op.no{opacity:1;background:var(--verm);color:#fff;animation:nope .4s}
 @keyframes nope{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .why{min-height:26px;font-family:var(--jornal);font-style:italic;font-size:clamp(17px,1.6vw,23px);margin-top:14px;line-height:1.25}
-.qcard .boom{top:-54px;right:-30px;width:130px;height:130px;font-size:22px}
-.qcard .boom.bad{--bc:var(--verm);color:#fff}
+.nx{display:none;margin-top:12px;font-size:clamp(16px,1.6vw,22px);padding:7px 20px}
+.qcard.rev .nx{display:inline-block}
+.qbox .boom{top:-56px;right:-34px;width:130px;height:130px;font-size:22px}
+.qbox .boom.bad{--bc:var(--verm);color:#fff}
 
-/* where to start */
-.recs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:26px;width:100%;max-width:1180px}
-.recs li{background:var(--papel);color:var(--tinta);padding:8px 16px 10px;border-left:8px solid var(--limao);box-shadow:var(--sh2)}
-.recs li:nth-child(odd){rotate:-.5deg}.recs li:nth-child(even){rotate:.5deg}
-.recs b{display:block;font-weight:800;font-size:clamp(18px,2vw,30px);letter-spacing:-.02em;line-height:1.1}
-.recs span{font-family:var(--jornal);font-size:clamp(15px,1.4vw,21px);line-height:1.2}
-.recs a{color:inherit;text-decoration-color:var(--verm);text-decoration-thickness:3px}
-@media (max-width:900px){.recs{grid-template-columns:1fr}}
+/* where to start: picture cards */
+.recs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px;margin-top:18px;width:100%;max-width:1180px}
+.recs li{position:relative;background:#fff;color:var(--tinta);padding:7px 7px 9px;box-shadow:var(--sh2)}
+.recs li:nth-child(odd){rotate:-.8deg}.recs li:nth-child(even){rotate:.8deg}
+.recs a{display:block;color:inherit;text-decoration:none}
+.recs img{display:block;width:100%;height:clamp(64px,12vh,190px);object-fit:cover;background:#111}
+.recs b{display:block;font-weight:800;font-size:clamp(16px,1.6vw,24px);letter-spacing:-.02em;line-height:1.1;margin-top:6px}
+.recs span{font-family:var(--jornal);font-size:clamp(14px,1.25vw,19px);line-height:1.2}
+.recs em{position:absolute;left:-8px;top:-10px;z-index:2;font-family:var(--pixel);font-style:normal;font-size:20px;line-height:1.2;text-transform:uppercase;background:var(--limao);border:2px solid var(--tinta);padding:0 8px;rotate:-4deg}
+.also{margin-top:14px;font-size:clamp(15px,1.4vw,21px);padding:0 150px 0 0}
 
 /* 8 close */
 .hero{position:absolute;right:5vw;bottom:64px;height:min(64vh,46vw);rotate:3deg;filter:drop-shadow(8px 8px 0 rgba(28,26,23,.25));pointer-events:none}
 
 @media (max-width:900px){
- .split,.quiz{grid-template-columns:1fr}
+ .split,.desk,.qcard,.wv{grid-template-columns:1fr}
+ .recs{grid-template-columns:1fr 1fr}
+ .mecol{height:80vw;margin-top:20px}
+ .machine.big{--rh:20vw;margin-left:0}
+ .qcard .photo,.qcard .photo.tall{width:min(70%,32vh)}
+ .dr{margin-top:10px}
+ .art,.dr .vid{width:100%}
+ .art .qr{display:none}
+ .art .qrcap{font-size:16px}
+ .dr .scan{display:none}
+ .also{padding:0}
  .slide{justify-content:flex-start;padding:76px 5vw 96px}
  .keys,.pp,.qmark,.brand{display:none}
  .rcol{min-height:0;margin-top:34px}
@@ -270,7 +378,12 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
     <li class="f">Now building immersive games and experiences for schools, museums and science projects</li>
    </ul>
   </div>
-  <div class="mepic f"><img id="mephoto" src="img/hero.png" alt="Rogério Bié">
+  <div class="mepic f"><div class="mecol">
+    <figure class="photo tall p1"><img src="img/me-camera.jpg" alt="Rogério with a camera around his neck"><figcaption>In the field</figcaption></figure>
+    <figure class="photo p2"><img src="img/me-podcast.jpg" alt="Rogério speaking at a microphone"><figcaption>On the mic</figcaption></figure>
+    <figure class="photo p3"><img src="img/booth.jpg" alt="People watching a VR film at a festival booth"><figcaption>Showing a 360 film</figcaption></figure>
+    <img id="mephoto" class="cut" src="img/hero.png" alt="Rogério Bié">
+   </div>
    <div class="join"><div class="qr" data-qr="https://rogeriobie2016-ship-it.github.io/xr-alphabet-soup/"></div><div class="qrcap"><b>Follow along</b>Scan and play on your phone. Sigue en tu celular.</div></div>
   </div>
  </div>
@@ -278,6 +391,7 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 
 <!-- TITLE CARD -->
 <section class="slide" id="title">
+ <div class="tbg"><img src="img/me-camera.jpg" alt=""><img src="img/headsets.jpg" alt=""><img src="img/me-podcast.jpg" alt=""><img src="img/library.jpg" alt=""><img src="img/booth.jpg" alt=""><img src="img/me-blazer.jpg" alt=""><img src="img/library2.jpg" alt=""><img src="img/poster.jpg" alt=""></div>
  <div class="pres f">Latino Film Institute <i>presents</i></div>
  <h1 class="tt f late1">The VR, AR<br>and More<br>Alphabet Soup</h1>
 </section>
@@ -312,8 +426,8 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
 <!-- 3 to 6 SLOT MACHINE (built by script) -->
 
 <!-- 7 QUIZ -->
-<section class="slide" id="quiz" data-steps="1">
- <div class="tag f">Pop quiz · dos preguntas</div>
+<section class="slide" id="quiz" data-steps="4">
+ <div class="tag f">Pop quiz · cinco preguntas</div>
  <h2 class="f">Your turn. <mark>¿Listos?</mark></h2>
  <div class="quiz" id="quizgrid"></div>
 </section>
@@ -323,13 +437,14 @@ h2.d{font-size:clamp(36px,5vw,80px);color:var(--tinta);letter-spacing:-.035em;li
  <div class="tag f">Where to start · para empezar</div>
  <h2 class="f">Watch these <mark>first.</mark></h2>
  <ul class="recs">
-  <li class="f"><b><a href="https://www.youtube.com/watch?v=9yRCym6c6Q4" target="_blank" rel="noopener">Carne y Arena ▶</a></b><span>Alejandro G. Iñárritu · VR installation · crossing the border</span></li>
-  <li class="f"><b><a href="https://www.youtube.com/watch?v=vt_c2ypgGWI" target="_blank" rel="noopener">On the Morning You Wake ▶</a></b><span>VR documentary · Hawaiʻi and the 2018 false missile alert</span></li>
-  <li class="f"><b>We Who Remain · Reeducated</b><span>Sam Wolson · 360 documentaries · Sudan and Xinjiang</span></li>
-  <li class="f"><b>The Female Planet</b><span>Mary Matheson · 360 series on YouTube VR</span></li>
-  <li class="f"><b>The Daily 360</b><span>The New York Times · short 360 news videos</span></li>
-  <li class="f"><b><a href="https://lacma.org/ochoa" target="_blank" rel="noopener">¡Vendedores, Presente! ▶</a></b><span>Rubén Ochoa · AR monument · L.A. street vendors</span></li>
+  <li class="f"><a href="https://www.youtube.com/watch?v=9yRCym6c6Q4" target="_blank" rel="noopener"><em>VR</em><img src="https://i.ytimg.com/vi/9yRCym6c6Q4/maxresdefault.jpg" alt="A frame from the Carne y Arena trailer"><b>Carne y Arena ▶</b><span>Alejandro G. Iñárritu · migrants crossing the border</span></a></li>
+  <li class="f"><a href="https://www.youtube.com/watch?v=vt_c2ypgGWI" target="_blank" rel="noopener"><em>VR</em><img src="https://i.ytimg.com/vi/vt_c2ypgGWI/maxresdefault.jpg" alt="A frame from the On the Morning You Wake trailer"><b>On the Morning You Wake ▶</b><span>Hawaiʻi, 2018 · 38 minutes of a false missile alert</span></a></li>
+  <li class="f"><a href="https://lacma.org/ochoa" target="_blank" rel="noopener"><em>AR</em><img src="https://i.ytimg.com/vi/ayIXMlcENJI/maxresdefault.jpg" alt="A frame from the LACMA video about ¡Vendedores, Presente!"><b>¡Vendedores, Presente! ▶</b><span>Rubén Ochoa · a monument to L.A. street vendors</span></a></li>
+  <li class="f"><a href="https://www.youtube.com/watch?v=poqB_9glL2k" target="_blank" rel="noopener"><em>MR game</em><img src="https://i.ytimg.com/vi/poqB_9glL2k/maxresdefault.jpg" alt="A frame from First Encounters"><b>First Encounters ▶</b><span>Aliens break into your real room</span></a></li>
+  <li class="f"><a href="https://www.youtube.com/watch?v=vL39Sg2AqWg" target="_blank" rel="noopener"><em>VR game</em><img src="https://i.ytimg.com/vi/vL39Sg2AqWg/hqdefault.jpg" alt="A frame from the Beat Saber trailer"><b>Beat Saber ▶</b><span>Slice the blocks to the beat</span></a></li>
+  <li class="f"><a href="https://www.youtube.com/watch?v=2sj2iQyBTQs" target="_blank" rel="noopener"><em>AR game</em><img src="https://i.ytimg.com/vi/2sj2iQyBTQs/hqdefault.jpg" alt="A frame from the Pokémon GO trailer"><b>Pokémon GO ▶</b><span>Catch them on your own street</span></a></li>
  </ul>
+ <p class="note also f">Also, with heart: <em>We Who Remain</em> and <em>Reeducated</em> (Sam Wolson) · <em>The Female Planet</em> (Mary Matheson) · <em>The Daily 360</em> (The New York Times)</p>
 </section>
 
 <!-- 8 CLOSE -->
@@ -383,53 +498,68 @@ const sfx={
  bad:()=>tone(160,.35,"sawtooth",.12,0,90),
  ding:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.4,"sine",.14,i*.08))};
 const MORE={VR:"You put on the headset and that world becomes everything you see.",AR:"You point your phone and digital things show up on top of real life.",MR:"The headset maps your walls, your floor and your table.",XR:"VR, AR and MR all fit under it."};
-const YT={VR:[["9yRCym6c6Q4","Carne y Arena (2017)"],["vt_c2ypgGWI","On the Morning You Wake (2022)"]],MR:[["poqB_9glL2k","First Encounters: aliens in your room"]]};
+const ASTRO="https://modelviewer.dev/shared-assets/models/NeilArmstrong.webp";
+const th=id=>`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const CYA="9yRCym6c6Q4",OTM="vt_c2ypgGWI",FE="poqB_9glL2k",VEN="ayIXMlcENJI";
+
+/* desk pieces: photo, video that plays in place, photo + QR */
+const PH=(src,alt,cap,cls,d)=>`<figure class="photo f ${cls||""}" data-s="2" style="--d:${d}s"><img src="${src}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+const V=(id,t,desc,d)=>`<figure class="vid${d!=null?" f":""}"${d!=null?` data-s="2" style="--d:${d}s"`:""}><button class="pl ix" data-yt="${id}" aria-label="Play ${t}"><img src="${th(id)}" alt="${t}"><i></i></button><figcaption><b>${t}</b><span>${desc}</span></figcaption></figure>`;
+const A=(img,alt,u,t,desc,d,cls,yt)=>`<figure class="art f" data-s="2" style="--d:${d}s">${yt?`<button class="pl ix" data-yt="${yt}" aria-label="Play ${alt}"><img src="${img}" alt="${alt}"><i></i></button>`:`<img class="${cls||""}" src="${img}" alt="${alt}">`}<div class="q"><div class="qr" data-qr="${u}"></div><div class="qrcap"><b>${t}</b>${desc}<a class="qrlink" href="${u}" target="_blank" rel="noopener">Open link ↗</a></div></div></figure>`;
+const arTiles=PLAN_B
+ ?A(ASTRO,"Neil Armstrong's spacesuit as a 3D model","https://modelviewer.dev/","Astronaut","Scan, then tap the AR button.",.25,"fit")
+ :A(ASTRO,"Neil Armstrong's spacesuit as a 3D model",AR_PAGE+"?m=astronaut","Astronaut","Neil Armstrong's suit, in your room. El traje, en tu sala.",.25,"fit")+A(th(VEN),"¡Vendedores, Presente! by Rubén Ochoa","https://lacma.org/ochoa","Vendedores","¡Vendedores, Presente! on the LACMA page. Opens with Snapchat.",.35,"",VEN);
+const UMB=`<div class="umb f" data-s="2" style="--d:.25s"><svg viewBox="0 0 600 200" aria-hidden="true"><path d="M8 192 Q300 -170 592 192 Q543 150 495 192 Q446 150 397 192 Q349 150 300 192 Q251 150 203 192 Q154 150 105 192 Q57 150 8 192Z" fill="#d4ff3a" stroke="#1c1a17" stroke-width="6" stroke-linejoin="round"/><text x="300" y="150" text-anchor="middle" font-family="Bungee,Impact,sans-serif" font-size="84" fill="#1c1a17">XR</text></svg><i class="stick"></i><div class="under">
+ <figure class="photo"><img src="img/headsets.jpg" alt="People wearing VR headsets"><figcaption><b>VR</b>replaces</figcaption></figure>
+ <figure class="photo"><img class="fit" src="${ASTRO}" alt="An astronaut suit in AR"><figcaption><b>AR</b>adds</figcaption></figure>
+ <figure class="photo"><img src="${th(FE)}" alt="A mixed reality game in a living room"><figcaption><b>MR</b>reacts</figcaption></figure>
+</div></div>`;
+const SIDE={
+ VR:PH("img/headsets.jpg","Three people wearing VR headsets","Inside the headset","",.25)+PH(th(CYA),"A frame from the Carne y Arena trailer","Carne y Arena","",.32)+PH(th(OTM),"A frame from the On the Morning You Wake trailer","On the Morning You Wake","",.39)+PH("img/booth.jpg","People watching a VR film at a festival booth","A VR film booth","",.46),
+ AR:arTiles+`<div class="scan f" data-s="2" style="--d:.5s">Phones out!<br>Scan me</div>`,
+ MR:PH("img/library2.jpg","A person wearing a headset in a library","Headset on, room still there","tall",.25)+V(FE,"First Encounters","A game: aliens break through your real walls.",.35),
+ XR:UMB};
+const WORLD=`<div class="world"><i class="sun"></i><i class="dune"></i><i class="dune b"></i>
+ <div class="tag">Headset on · casco puesto</div>
+ <h2>The desk is gone. This is <mark>all you see.</mark></h2>
+ <div class="wv">${V(CYA,"Carne y Arena","Alejandro G. Iñárritu, 2017. A VR installation about migrants crossing the border.")}${V(OTM,"On the Morning You Wake","2022. The 38 minutes of the false missile alert in Hawaiʻi, 2018.")}</div>
+ <button class="btn ix hsoff" style="margin-top:24px">Take it off</button>
+</div>`;
 
 /* ---------- build slot machine slides ---------- */
 const TERMS=[
- {k:"VR",name:"Virtual Reality",l:"V",ico:"🥽",def:'<mark>Replaces</mark> your world.',es:"Reemplaza tu mundo.",ex:"<b>Carne y Arena</b> (Alejandro G. Iñárritu, 2017): a VR installation about migrants crossing the border.",
-  ph:["img/headsets.jpg","Three people wearing VR headsets","Inside the headset","" ]},
- {k:"AR",name:"Augmented Reality",l:"A",ico:"📱",def:'<mark>Adds</mark> to your world.',es:"Suma a tu mundo.",ex:"<b>¡Vendedores, Presente!</b> (Rubén Ochoa, LACMA × Snapchat, 2021): an AR monument to L.A. street vendors.",qr:true},
- {k:"MR",name:"Mixed Reality",l:"M",ico:"🪅",def:'Digital things <mark>react</mark> to your room.',es:"",ex:"<b>Imagine:</b> you hit a virtual piñata and the pieces bounce off your real floor.",
-  ph:["img/library2.jpg","A person wearing a headset in a library","Headset on, room still there","tall"]},
- {k:"XR",name:"Extended Reality",l:"X",ico:"☂️",def:'The <mark>umbrella</mark> for all of them.',es:"",ex:"<b>Futuro XR: 360° Video Lab</b> (Latino Film Institute), films shown at LALIFF 2026.",jack:true,
-  ph:["img/poster.jpg","Poster of the immersive film Reality Looks Back","Reality Looks Back · 360°","tall"]}
+ {k:"VR",name:"Virtual Reality",l:"V",ico:"🥽",def:'<mark>Replaces</mark> your world.',es:"Reemplaza tu mundo.",ex:""},
+ {k:"AR",name:"Augmented Reality",l:"A",ico:"📱",def:'<mark>Adds</mark> to your world.',es:"Suma a tu mundo.",ex:"<b>¡Vendedores, Presente!</b> (Rubén Ochoa, LACMA × Snapchat, 2021): an AR monument to L.A. street vendors."},
+ {k:"MR",name:"Mixed Reality",l:"M",ico:"🪅",def:'Digital things <mark>react</mark> to your room.',es:"Lo digital reacciona a tu cuarto.",ex:"<b>Imagine:</b> you hit a virtual piñata and the pieces bounce off your real floor."},
+ {k:"XR",name:"Extended Reality",l:"X",ico:"☂️",def:'The <mark>umbrella</mark> for all of them.',es:"Un paraguas para todo.",ex:"<b>Futuro XR: 360° Video Lab</b> (Latino Film Institute), films shown at LALIFF 2026.",jack:true,mini:"img/poster.jpg"}
 ];
-const qrTile=(u,t,d)=>`<div class="qrbox"><div class="qr" data-qr="${u}"></div><div class="qrcap"><b>${t}</b>${d}<a class="qrlink" href="${u}" target="_blank" rel="noopener">Open link ↗</a></div></div>`;
-const qrHTML=PLAN_B
- ?qrTile("https://modelviewer.dev/","Astronaut","Scan, then tap the AR button.")
- :qrTile(AR_PAGE+"?m=astronaut","Astronaut","Neil Armstrong's suit, in your room. El traje, en tu sala.")+qrTile("https://lacma.org/ochoa","Vendedores","¡Vendedores, Presente! on the LACMA page. Opens with Snapchat.");
 $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
-<section class="slide" id="slot-${t.k}" data-steps="2">
+<section class="slide slot" id="slot-${t.k}" data-steps="${t.k==="VR"?3:2}">
  <div class="confetti"></div>
- <div class="split">
-  <div>
-   <div class="f"><div class="machine${t.jack?" jack":""}">
-    <div class="marquee"><b>Pull the lever</b></div>
-    <div class="window"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
-    <div class="tray"><span>Spin ${i+1} of 4</span></div>
-    <button class="lever ix" aria-label="Pull the lever"><i class="stick"></i><i class="ball"></i></button>
-    <em class="boom">${t.jack?"JACK<br>POT!":"DING!"}</em>
-   </div></div>
-   <div class="mt2 f"><button class="btn ix spin">Spin</button></div>
-  </div>
-  <div class="rcol">
-   <div class="win defp f" data-s="2">
-    <div class="bar">${t.k} = ${t.name}</div>
-    <div class="body">
-     <h2 class="d">${t.def}</h2>
-     ${t.es?`<div class="es">${t.es}</div>`:""}
-     <p class="more">${MORE[t.k]}</p>
-     ${t.ph?`<figure class="photo ${t.ph[3]}"><img src="${t.ph[0]}" alt="${t.ph[1]}"><figcaption>${t.ph[2]}</figcaption></figure>`:""}
-     <div class="ex"><b>Example</b><p>${t.ex}</p></div>
-     ${YT[t.k]?`<div class="vids">${YT[t.k].map(v=>`<figure><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?rel=0" title="${v[1]}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>${v[1]}</figcaption></figure>`).join("")}</div>`:""}
-     ${t.qr?`<div class="qrs">${qrHTML}<div class="scan">Phones out!<br>Scan me</div></div>`:""}
-    </div>
-   </div>
-   <div class="qmark">?</div>
-  </div>
+ <div class="stage">
+  <div class="f"><div class="machine big${t.jack?" jack":""}">
+   <div class="marquee"><b>Pull the lever</b></div>
+   <div class="window"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
+   <div class="tray"><span>Spin ${i+1} of 4</span></div>
+   <button class="lever ix" aria-label="Pull the lever"><i class="stick"></i><i class="ball"></i></button>
+   <em class="boom">${t.jack?"JACK<br>POT!":"DING!"}</em>
+  </div></div>
+  <div class="mt2 f"><button class="btn ix spin">Spin</button></div>
  </div>
+ <div class="desk">
+  <div class="dl">
+   <div class="card f" data-s="2"><span class="lbl">${t.k} = ${t.name}</span><h2 class="d">${t.def}</h2><p class="more">${MORE[t.k]}</p></div>
+   <div class="row"><div class="sticky f" data-s="2" style="--d:.1s">${t.es}</div>${t.k==="VR"?`<button class="hs ix f" data-s="2" style="--d:.55s"><span>🥽</span>Put on the headset</button>`:""}</div>
+   ${t.ex?`<div class="idx f${t.mini?" pic":""}" data-s="2" style="--d:.18s">${t.mini?`<img class="mini" src="${t.mini}" alt="">`:""}<div><b class="k">Example</b><p>${t.ex}</p></div></div>`:""}
+  </div>
+  <div class="dr">${SIDE[t.k]}</div>
+ </div>
+ ${t.k==="VR"?WORLD:""}
 </section>`).join(""));
+
+const resetVids=r=>r.querySelectorAll(".vid iframe,.art iframe").forEach(x=>x.remove());
+document.addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b)return;const f=b.parentElement;if(f.querySelector("iframe"))return;
+ const fr=document.createElement("iframe");fr.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";fr.title=b.getAttribute("aria-label");fr.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";fr.allowFullscreen=true;f.appendChild(fr)});
 
 const POOLS=[["V","A","M","X"],["R","I","E","O","R"],["🥽","📱","🪅","☂️","🎬","🎮"]];
 function buildReels(sec,t){const target=[t.l,"R",t.ico];
@@ -443,11 +573,19 @@ function coins(sec){const c=sec.querySelector(".confetti");c.innerHTML="";const 
  setTimeout(()=>{c.innerHTML=""},4500)}
 TERMS.forEach((t,i)=>{const sec=$("#slot-"+t.k),btn=sec.querySelector(".spin"),mach=sec.querySelector(".machine"),mq=sec.querySelector(".marquee b"),tray=sec.querySelector(".tray span"),lever=sec.querySelector(".lever");let tm=null;
  buildReels(sec,t);btn.onclick=lever.onclick=()=>next();
- const win=quiet=>{mach.classList.add("won");mq.textContent=t.jack?"Jackpot!":t.k+"!";tray.textContent=t.name;if(!quiet){t.jack?sfx.jackpot():sfx.win()}if(t.jack){sec.classList.add("party");if(!quiet)coins(sec)}};
- hooks[sec.id]=(st,prev)=>{btn.textContent=st===0?"Spin":st===1?"What is it?":"Next →";
+ sec.querySelectorAll(".hs").forEach(b=>b.onclick=()=>next());
+ sec.querySelectorAll(".hsoff").forEach(b=>b.onclick=()=>prev());
+ const win=quiet=>{mach.classList.add("won");mq.textContent=t.jack?"Jackpot!":t.k+"!";tray.textContent=t.name;if(!quiet){t.jack?sfx.jackpot():sfx.win()}
+  if(t.jack&&!sec.classList.contains("open")){sec.classList.add("party");if(!quiet)coins(sec)}};
+ hooks[sec.id]=(st,was)=>{resetVids(sec);sec.scrollTop=0;
+  sec.classList.toggle("open",st>=2);sec.classList.toggle("vrin",st>=3);
+  btn.textContent=st===0?"Spin":"What is it? →";
   if(st===0){clearTimeout(tm);setReels(sec,false,false);mach.classList.remove("won","pull");sec.classList.remove("party");mq.textContent="Pull the lever";tray.textContent="Spin "+(i+1)+" of 4";return}
-  if(prev===0){setReels(sec,true,true);mach.classList.remove("pull");void mach.offsetWidth;mach.classList.add("pull");mq.textContent="· · ·";sfx.click();for(let k=0;k<22;k++)sfx.tick(.06+k*.1);[1.3,1.8,2.3].forEach(w=>sfx.thunk(w));tm=setTimeout(()=>win(false),2350)}
-  else if(prev===null){clearTimeout(tm);setReels(sec,true,false);win(true)}}});
+  if(st===1&&was===0){setReels(sec,true,true);mach.classList.remove("pull");void mach.offsetWidth;mach.classList.add("pull");mq.textContent="· · ·";sfx.click();for(let k=0;k<22;k++)sfx.tick(.06+k*.1);[1.3,1.8,2.3].forEach(w=>sfx.thunk(w));tm=setTimeout(()=>win(false),2350)}
+  else{clearTimeout(tm);setReels(sec,true,false);win(true)}
+  if(st>=2){sec.classList.remove("party");sec.querySelector(".confetti").innerHTML=""}
+  if(st===2&&was===1)sfx.pop();
+  if(st===3&&was===2)sfx.ding()}});
 
 /* ---------- soup ---------- */
 const soupEl=$("#soup"),pot=$("#pot"),sboom=$("#soupboom"),meter=$("#meter");
@@ -491,15 +629,19 @@ const opts=$$(".opt");
 opts.forEach(o=>o.onclick=()=>{opts.forEach(x=>{x.classList.toggle("pick",x===o);x.querySelector(".boom").classList.remove("show")});const bm=o.querySelector(".boom");void bm.offsetWidth;bm.classList.add("show");sfx.pop()});
 $$("[data-gif]").forEach(s=>{const im=new Image();im.onload=()=>{im.alt=s.textContent;s.replaceWith(im)};im.src=s.dataset.gif});
 
-/* ---------- quiz ---------- */
+/* ---------- quiz: one question per step, each with a photo ---------- */
 const QUIZ=[
- {q:"A phone filter puts dog ears on you. What is it?",o:["VR","AR","360 video"],a:1,w:"AR. It adds a layer on top of your real world."},
- {q:"In a 360 film, can you walk behind the actor?",o:["Yes","No","Only on Tuesdays"],a:1,w:"No. You can look around, but you can't walk around."}
+ {q:"You put on a headset and the room around you disappears. What is it?",o:["VR","AR","A very dark room"],a:0,w:"VR. It replaces your world.",ph:["img/headsets.jpg","Three people wearing VR headsets","Where did the room go?",""]},
+ {q:"One phone filter gives you dog ears. Another puts an astronaut in your room. What is it?",o:["VR","AR","360 video"],a:1,w:"AR. It adds a layer on top of your real world.",ph:[ASTRO,"Neil Armstrong's spacesuit as a 3D model","A guest in your living room","",1]},
+ {q:"Aliens break through your real wall and hide behind your real couch. What is it?",o:["360 video","MR","A haunted house"],a:1,w:"MR. Digital things react to your room.",ph:[th(FE),"A mixed reality game with aliens in a living room","Check behind the couch",""]},
+ {q:"In a 360 film, can you walk behind the actor?",o:["Yes","No","Only on Tuesdays"],a:1,w:"No. You can look around, but you can't walk around.",ph:["img/poster.jpg","Poster of the 360 film Reality Looks Back","A 360 film","tall"]},
+ {q:"XR is called an umbrella. Will it keep you dry in the rain?",o:["Yes, it is waterproof","No. It is an umbrella term: VR, AR and MR fit under it","Only in Seattle"],a:1,w:"XR = Extended Reality. Un paraguas de palabras, no de lluvia.",ph:["img/library.jpg","People trying XR headsets at a public library","Zero raindrops stopped",""]}
 ];
-$("#quizgrid").innerHTML=QUIZ.map((x,i)=>`<div class="qcard win f" data-s="${i}"><div class="bar">Question ${i+1} of ${QUIZ.length}</div><div class="body"><div class="qq">${x.q}</div><div class="qo">${x.o.map((o,j)=>`<button class="op ix"><i>${"ABC"[j]}</i>${o}</button>`).join("")}</div><div class="why"></div></div><em class="boom"></em></div>`).join("");
-$$(".qcard").forEach((c,i)=>{const ops=[...c.querySelectorAll(".op")],bm=c.querySelector(".boom");ops.forEach((b,k)=>b.onclick=()=>{const x=QUIZ[i],good=k===x.a;c.classList.add("rev");ops.forEach((o,j)=>{o.classList.toggle("ok",j===x.a);o.classList.toggle("no",o===b&&j!==x.a)});c.querySelector(".why").textContent=x.w;
+$("#quizgrid").innerHTML=QUIZ.map((x,i)=>`<div class="qcard f" data-only="${i}"><figure class="photo ${x.ph[3]}"><img${x.ph[4]?' class="fit"':""} src="${x.ph[0]}" alt="${x.ph[1]}"><figcaption>${x.ph[2]}</figcaption></figure><div class="qbox"><span class="lbl">Question ${i+1} of ${QUIZ.length}</span><div class="qq">${x.q}</div><div class="qo">${x.o.map((o,j)=>`<button class="op ix"><i>${"ABC"[j]}</i>${o}</button>`).join("")}</div><div class="why"></div><button class="btn ix nx">${i<QUIZ.length-1?"Next question →":"What to watch →"}</button><em class="boom"></em></div></div>`).join("");
+$$(".qcard").forEach((c,i)=>{const ops=[...c.querySelectorAll(".op")],bm=c.querySelector(".boom");c.querySelector(".nx").onclick=()=>next();
+ ops.forEach((b,k)=>b.onclick=()=>{const x=QUIZ[i],good=k===x.a;c.classList.add("rev");ops.forEach((o,j)=>{o.classList.toggle("ok",j===x.a);o.classList.toggle("no",o===b&&j!==x.a)});c.querySelector(".why").textContent=x.w;
  good?sfx.good():sfx.bad();bm.textContent=good?"¡ESO!":"NOPE!";bm.classList.toggle("bad",!good);bm.classList.remove("show");void bm.offsetWidth;bm.classList.add("show")})});
-hooks.quiz=(st,prev)=>{if(prev===null&&st===0)$$(".qcard").forEach(c=>{c.classList.remove("rev");c.querySelectorAll(".op").forEach(o=>o.classList.remove("ok","no"));c.querySelector(".why").textContent="";c.querySelector(".boom").classList.remove("show")})};
+hooks.quiz=(st,was)=>{if(was===null)$$(".qcard").forEach(c=>{c.classList.remove("rev");c.querySelectorAll(".op").forEach(o=>o.classList.remove("ok","no"));c.querySelector(".why").textContent="";c.querySelector(".boom").classList.remove("show")})};
 
 /* ---------- QR ---------- */
 function makeQR(){$$("[data-qr]").forEach(el=>{if(el.dataset.done)return;const u=el.dataset.qr;
@@ -516,13 +658,13 @@ function paintBar(){[...bar.children].forEach((t,i)=>{t.classList.toggle("done",
 let t0=null;const clk=$("#clock");
 if(HOST)setInterval(()=>{if(!t0){clk.textContent="";return}const s=Math.floor((Date.now()-t0)/1000);clk.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");clk.classList.toggle("warn",s>=180&&s<300);clk.classList.toggle("over",s>=300)},1000);
 function render(){
- slides.forEach((s,i)=>{s.classList.toggle("on",i===cur);s.querySelectorAll(".f").forEach(f=>f.classList.toggle("in",i===cur&&(+f.dataset.s||0)<=step))});
+ slides.forEach((s,i)=>{s.classList.toggle("on",i===cur);s.querySelectorAll(".f").forEach(f=>f.classList.toggle("in",i===cur&&(f.dataset.only!=null?+f.dataset.only===step:(+f.dataset.s||0)<=step)))});
  $("#count").textContent=String(cur+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
  paintBar();try{history.replaceState(null,"",location.search+"#s"+(cur+1))}catch(e){}
  if(last.cur===cur&&last.step===step)return;
  const fn=hooks[slides[cur].id];const prev=last.cur===cur?last.step:null;last={cur,step};if(fn)fn(step,prev);
 }
-function go(i,s){cur=Math.max(0,Math.min(slides.length-1,i));step=s;if(!t0&&cur>0)t0=Date.now();slides[cur].scrollTop=0;render()}
+function go(i,s){resetVids(document);cur=Math.max(0,Math.min(slides.length-1,i));step=s;if(!t0&&cur>0)t0=Date.now();slides[cur].scrollTop=0;render()}
 function next(){if(step<maxStep(slides[cur])){step++;if(!t0)t0=Date.now();render()}else if(cur<slides.length-1)go(cur+1,0)}
 function prev(){if(step>0){step--;render()}else if(cur>0)go(cur-1,maxStep(slides[cur-1]))}
 document.addEventListener("keydown",e=>{const k=e.key;
