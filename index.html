@@ -321,7 +321,10 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
 .recs li{position:relative;background:#fff;color:var(--tinta);padding:7px 7px 9px;box-shadow:var(--sh2)}
 .recs li:nth-child(odd){rotate:-.8deg}.recs li:nth-child(even){rotate:.8deg}
 .recs a{display:block;color:inherit;text-decoration:none}
-.recs img{display:block;width:100%;height:clamp(64px,12vh,190px);object-fit:cover;background:#111}
+.also a{color:inherit;text-decoration:underline}
+.recs li{background:#141414!important;color:#fff!important}
+.recs span{display:none}
+.recs img{display:block;width:100%;height:clamp(84px,17vh,240px);object-fit:cover;background:#111}
 .recs b{display:block;font-weight:800;font-size:clamp(16px,1.6vw,24px);letter-spacing:-.02em;line-height:1.1;margin-top:6px}
 .recs span{font-family:var(--jornal);font-size:clamp(14px,1.25vw,19px);line-height:1.2}
 .recs em{position:absolute;left:-8px;top:-10px;z-index:2;font-family:var(--pixel);font-style:normal;font-size:20px;line-height:1.2;text-transform:uppercase;background:var(--limao);border:2px solid var(--tinta);padding:0 8px;rotate:-4deg}
@@ -369,7 +372,8 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
  <div class="split">
   <div>
    <div class="tag f">Hola · your guide today</div>
-   <h1 class="f" style="font-size:clamp(50px,7.6vw,124px)">Rogério <mark>Bié</mark></h1>
+   <h1 class="f" style="font-size:clamp(28px,3.3vw,56px)">Let's learn the VR, AR and more 😵‍💫 <mark>Alphabet Soup</mark></h1>
+   <h2 class="f" style="font-size:clamp(24px,2.7vw,46px);margin-top:6px">with Rogério <mark>Bié</mark></h2>
    <div class="es f">Periodista brasileño.</div>
    <ul class="bio">
     <li class="f">Brazilian journalist</li>
@@ -380,7 +384,7 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
   </div>
   <div class="mepic f"><div class="mecol">
     <figure class="photo tall p1"><img src="img/me-camera.jpg" alt="Rogério with a camera around his neck"><figcaption>In the field</figcaption></figure>
-    <figure class="photo p2"><img src="img/me-podcast.jpg" alt="Rogério speaking at a microphone"><figcaption>On the mic</figcaption></figure>
+    <figure class="photo p2"><img src="img/me-blazer.jpg" alt="Rogério Bié"><figcaption>Hola</figcaption></figure>
     <figure class="photo p3"><img src="img/booth.jpg" alt="People watching a VR film at a festival booth"><figcaption>Showing a 360 film</figcaption></figure>
     <img id="mephoto" class="cut" src="img/hero.png" alt="Rogério Bié">
    </div>
@@ -444,7 +448,7 @@ h2.d{font-size:clamp(30px,3.9vw,64px);color:var(--tinta);letter-spacing:-.035em;
   <li class="f"><a href="https://www.youtube.com/watch?v=vL39Sg2AqWg" target="_blank" rel="noopener"><em>VR game</em><img src="https://i.ytimg.com/vi/vL39Sg2AqWg/hqdefault.jpg" alt="A frame from the Beat Saber trailer"><b>Beat Saber ▶</b><span>Slice the blocks to the beat</span></a></li>
   <li class="f"><a href="https://www.youtube.com/watch?v=2sj2iQyBTQs" target="_blank" rel="noopener"><em>AR game</em><img src="https://i.ytimg.com/vi/2sj2iQyBTQs/hqdefault.jpg" alt="A frame from the Pokémon GO trailer"><b>Pokémon GO ▶</b><span>Catch them on your own street</span></a></li>
  </ul>
- <p class="note also f">Also, with heart: <em>We Who Remain</em> and <em>Reeducated</em> (Sam Wolson) · <em>The Female Planet</em> (Mary Matheson) · <em>The Daily 360</em> (The New York Times)</p>
+ <p class="note also f">Also, with heart: <a href="https://www.youtube.com/results?search_query=we+who+remain+360" target="_blank" rel="noopener"><em>We Who Remain</em></a> and <a href="https://www.newyorker.com/news/video-dept/reeducated-film-xinjiang-prisoners-china-virtual-reality" target="_blank" rel="noopener"><em>Reeducated</em></a> (Sam Wolson) · <a href="https://www.youtube.com/results?search_query=the+female+planet+360" target="_blank" rel="noopener"><em>The Female Planet</em></a> (Mary Matheson) · <a href="https://www.nytimes.com/video/the-daily-360" target="_blank" rel="noopener"><em>The Daily 360</em></a> (The New York Times)</p>
 </section>
 
 <!-- 8 CLOSE -->
@@ -521,7 +525,6 @@ const SIDE={
  XR:UMB};
 const WORLD=`<div class="world"><i class="sun"></i><i class="dune"></i><i class="dune b"></i>
  <div class="tag">Headset on · casco puesto</div>
- <h2>The desk is gone. This is <mark>all you see.</mark></h2>
  <div class="wv">${V(CYA,"Carne y Arena","Alejandro G. Iñárritu, 2017. A VR installation about migrants crossing the border.")}${V(OTM,"On the Morning You Wake","2022. The 38 minutes of the false missile alert in Hawaiʻi, 2018.")}</div>
  <button class="btn ix hsoff" style="margin-top:24px">Take it off</button>
 </div>`;
@@ -531,7 +534,7 @@ const TERMS=[
  {k:"VR",name:"Virtual Reality",l:"V",ico:"🥽",def:'<mark>Replaces</mark> your world.',es:"Reemplaza tu mundo.",ex:""},
  {k:"AR",name:"Augmented Reality",l:"A",ico:"📱",def:'<mark>Adds</mark> to your world.',es:"Suma a tu mundo.",ex:"<b>¡Vendedores, Presente!</b> (Rubén Ochoa, LACMA × Snapchat, 2021): an AR monument to L.A. street vendors."},
  {k:"MR",name:"Mixed Reality",l:"M",ico:"🪅",def:'Digital things <mark>react</mark> to your room.',es:"Lo digital reacciona a tu cuarto.",ex:"<b>Imagine:</b> you hit a virtual piñata and the pieces bounce off your real floor."},
- {k:"XR",name:"Extended Reality",l:"X",ico:"☂️",def:'The <mark>umbrella</mark> for all of them.',es:"Un paraguas para todo.",ex:"<b>Futuro XR: 360° Video Lab</b> (Latino Film Institute), films shown at LALIFF 2026.",jack:true,mini:"img/poster.jpg"}
+ {k:"XR",name:"Extended Reality",l:"X",ico:"☂️",def:'The <mark>umbrella</mark> for all of them.',es:"Un paraguas para todo.",ex:"<b>Futuro XR: 360° Video Lab</b> (Latino Film Institute), films shown at LALIFF 2026.",jack:true}
 ];
 $("#quiz").insertAdjacentHTML("beforebegin",TERMS.map((t,i)=>`
 <section class="slide slot" id="slot-${t.k}" data-steps="${t.k==="VR"?3:2}">
@@ -634,8 +637,8 @@ const QUIZ=[
  {q:"You put on a headset and the room around you disappears. What is it?",o:["VR","AR","A very dark room"],a:0,w:"VR. It replaces your world.",ph:["img/headsets.jpg","Three people wearing VR headsets","Where did the room go?",""]},
  {q:"One phone filter gives you dog ears. Another puts an astronaut in your room. What is it?",o:["VR","AR","360 video"],a:1,w:"AR. It adds a layer on top of your real world.",ph:[ASTRO,"Neil Armstrong's spacesuit as a 3D model","A guest in your living room","",1]},
  {q:"Aliens break through your real wall and hide behind your real couch. What is it?",o:["360 video","MR","A haunted house"],a:1,w:"MR. Digital things react to your room.",ph:[th(FE),"A mixed reality game with aliens in a living room","Check behind the couch",""]},
- {q:"In a 360 film, can you walk behind the actor?",o:["Yes","No","Only on Tuesdays"],a:1,w:"No. You can look around, but you can't walk around.",ph:["img/poster.jpg","Poster of the 360 film Reality Looks Back","A 360 film","tall"]},
- {q:"XR is called an umbrella. Will it keep you dry in the rain?",o:["Yes, it is waterproof","No. It is an umbrella term: VR, AR and MR fit under it","Only in Seattle"],a:1,w:"XR = Extended Reality. Un paraguas de palabras, no de lluvia.",ph:["img/library.jpg","People trying XR headsets at a public library","Zero raindrops stopped",""]}
+ {q:"In a 360 video, where is the edge of the frame?",o:["Top left","There is no frame. The viewer chooses where to look","Behind the couch"],a:1,w:"The camera sees everything. El público decide dónde mirar.",ph:["img/poster.jpg","Poster of the 360 film Reality Looks Back","A 360 film","tall"]},
+ {q:"XR is called an umbrella because...",o:["It keeps you dry in the rain","It covers VR, AR and MR","Every time someone says these words in L.A., it rains"],a:1,w:"XR = Extended Reality. Un paraguas de palabras, no de lluvia.",ph:["img/library.jpg","People trying XR headsets at a public library","Zero raindrops stopped",""]}
 ];
 $("#quizgrid").innerHTML=QUIZ.map((x,i)=>`<div class="qcard f" data-only="${i}"><figure class="photo ${x.ph[3]}"><img${x.ph[4]?' class="fit"':""} src="${x.ph[0]}" alt="${x.ph[1]}"><figcaption>${x.ph[2]}</figcaption></figure><div class="qbox"><span class="lbl">Question ${i+1} of ${QUIZ.length}</span><div class="qq">${x.q}</div><div class="qo">${x.o.map((o,j)=>`<button class="op ix"><i>${"ABC"[j]}</i>${o}</button>`).join("")}</div><div class="why"></div><button class="btn ix nx">${i<QUIZ.length-1?"Next question →":"What to watch →"}</button><em class="boom"></em></div></div>`).join("");
 $$(".qcard").forEach((c,i)=>{const ops=[...c.querySelectorAll(".op")],bm=c.querySelector(".boom");c.querySelector(".nx").onclick=()=>next();
